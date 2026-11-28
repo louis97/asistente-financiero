@@ -1,4 +1,6 @@
 """Secciones de la pantalla. Aquí solo se presenta: todo cálculo (lecturas, riesgo, modelo) viene de la API."""
+import math
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -8,8 +10,8 @@ import pandas as pd
 import streamlit as st
 
 from app.dashboard.cliente import ErrorAcceso, ErrorServicio, ErrorValidacion
-from app.dashboard.textos import (ALGORITMOS, NOMBRES_NIVEL, DISCLAIMER, GLOSARIO_BOLSILLO, LEYENDA_ASESORIA, NOTA_FUNDAMENTAL,
-                                  PERIODO_PRUEBA, PREGUNTAS, SUBTITULO_BANNER, TOOLTIPS)
+from app.dashboard.textos import (ALGORITMOS, COMO_LEER_SIMULACION, COMO_LEER_TECNICA, NOMBRES_NIVEL, DISCLAIMER, GLOSARIO_BOLSILLO,
+                                  LEYENDA_ASESORIA, NOTA_FUNDAMENTAL, PERIODO_PRUEBA, PREGUNTAS, SUBTITULO_BANNER, TOOLTIPS, VOL_52S)
 
 # Paleta del mockup (validada con el validador de dataviz: azul y naranja separables con visión normal y con daltonismo)
 AZUL, NARANJA = "#1f6aa5", "#c2571a"
@@ -130,12 +132,12 @@ def _fila(i, n, adv, industria_validada):
     if es_ent:
         t = n["tecnica"]
         pref = {"lejos": "como máximo ", "cerca": "al menos "}.get(t.get("fuera_rango") if t else None, "")
-        cal = "" if pref else f" · rango de la calibración histórica {rango(t['ic_lo'], t['ic_hi'])}" if t else ""
+        cal = "" if pref else f" · rango observado desde 2019 {rango(t['ic_lo'], t['ic_hi'])}" if t else ""
         tec = (f"{pref}{pct(t['prob'])} · línea base {pct(t['linea_base'])}{cal}" if t and t["prob"] is not None else
                f"{SIN_DATO}: " + _motivo(adv, "técnica", "historia", defecto="sin lectura técnica para este nivel"))
     else:
         p = n["probabilistica"]
-        prob = (f"{pct(p['prob'])} · error de simulación {rango(p['ic_lo'], p['ic_hi'])}" if p and p["prob"] is not None else
+        prob = (f"{pct(p['prob'])} · precisión del cálculo {rango(p['ic_lo'], p['ic_hi'])}" if p and p["prob"] is not None else
                 f"{SIN_DATO}: " + _motivo(adv, "probabilística", "simulación", "historia", defecto="sin simulación para este nivel"))
     return {"Nivel": f"{_nombre(n)} ({n['tipo']})", "Precio": usd(n["precio"]),
             "% vs. precio actual": ("+" if n["pct_vs_actual"] > 0 else "") + pct(n["pct_vs_actual"], 0),
@@ -143,6 +145,38 @@ def _fila(i, n, adv, industria_validada):
             "Fundamental (percentiles)": fund,
             "Prob. de tocar en 60 días (técnica)": tec,
             "Prob. de alcanzar la salida (simulación)": prob}
+
+
+def _dif_simulacion(sim):
+    """Puntos que la simulación prometió de más en la prueba (dicho − pasado), por distancia de la salida."""
+    return [x["prob_media"] - x["tasa_obs"] for x in (sim or {}).get("por_k", [])]
+
+
+def _como_leer_tecnica(lec):
+    """Línea bajo la tabla con la primera entrada que tenga rango; vacía si ninguna lo tiene."""
+    for n in lec["niveles"][:3]:
+        t = n.get("tecnica")
+        if not t or t.get("prob") is None or t.get("fuera_rango") or t.get("ic_lo") is None or not t.get("k"):
+            continue
+        vol = abs(math.log(1 + n["pct_vs_actual"])) / t["k"]        # 1 volatilidad de 60 días: k = ln(precio/nivel) / vol
+        return COMO_LEER_TECNICA.format(nombre=n["nombre"], p=pct(t["prob"]), precio=usd(n["precio"]), base=pct(t["linea_base"]),
+                                        rango=rango(t["ic_lo"], t["ic_hi"]),
+                                        vol=f" (lo que {lec['ticker']} se mueve típicamente en 60 días: {pct(vol, 1)})")
+    return ""
+
+
+def _como_leer_simulacion(res):
+    """Línea bajo la tabla con la primera salida con probabilidad; la prueba sale de /modelo y se omite si no llega."""
+    lec = res["lecturas"]
+    for n in lec["niveles"][3:]:
+        p = n.get("probabilistica")
+        if not p or p.get("prob") is None:
+            continue
+        difs = _dif_simulacion((res.get("modelo") or {}).get("simulacion_prueba"))
+        prueba = f"; desde 2019 prometió de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos de más" if difs and min(difs) > 0 else ""
+        return COMO_LEER_SIMULACION.format(ticker=lec["ticker"], p=pct(p["prob"]), precio=usd(n["precio"]),
+                                           rango=rango(p["ic_lo"], p["ic_hi"]), prueba=prueba)
+    return ""
 
 
 def tabla_niveles(res):
@@ -160,12 +194,13 @@ def tabla_niveles(res):
     cols = list(df.columns)
     ayudas = {cols[0]: TOOLTIPS["nivel"] + " " + " ".join(TOOLTIPS["nivel: " + n] for n in NOMBRES_NIVEL), cols[2]: TOOLTIPS["% vs. precio actual"], cols[3]: TOOLTIPS["P/E"],
               cols[4]: TOOLTIPS["P/B"], cols[5]: "Percentil del P/E del nivel en la historia de la empresa y frente a la industria, solo si hay P/E. " + TOOLTIPS["percentil"] + " " + TOOLTIPS["P/E normalizado"],
-              cols[6]: "Probabilidad de tocar el nivel en 60 días hábiles, solo entradas. " + TOOLTIPS["modelo técnico"] + " Entre paréntesis: la línea base y el " + TOOLTIPS["rango de la calibración histórica"],
-              cols[7]: "Probabilidad de alcanzar la salida en 52 semanas, solo salidas. " + TOOLTIPS["lectura probabilística"] + " " + TOOLTIPS["error de simulación"] + " " + TOOLTIPS["horizonte 52 semanas"]}
+              cols[6]: TOOLTIPS["lectura técnica"] + " " + TOOLTIPS["modelo técnico"] + " Después de «·»: la línea base y el " + TOOLTIPS["rango observado desde 2019"],
+              cols[7]: "Probabilidad de alcanzar la salida en 52 semanas, solo salidas. " + TOOLTIPS["lectura probabilística"] + " " + TOOLTIPS["precisión del cálculo"] + " " + TOOLTIPS["horizonte 52 semanas"]}
     cfg = {c: st.column_config.TextColumn(c, help=ayudas.get(c), width="large" if i >= 5 else "medium") for i, c in enumerate(cols)}
     st.dataframe(df.style.apply(colorear, axis=1), column_config=cfg, hide_index=True, width="stretch")
-    st.caption("Horizonte 52 semanas (fijo) en la simulación; «error de simulación» mide la precisión del cálculo, "
-               "no la incertidumbre del futuro.", help=TOOLTIPS["horizonte 52 semanas"])
+    for linea in (_como_leer_tecnica(lec), _como_leer_simulacion(res)):
+        if linea:
+            st.caption(linea)
 
 
 def notas_fundamental(res):
@@ -419,25 +454,20 @@ def confianza_simulacion(modelo):
             return
         g = sim["por_k"]
         lista = lambda campo: ", ".join(pct(x[campo]) for x in g[:-1]) + " y " + pct(g[-1][campo])
-        difs = [x["prob_media"] - x["tasa_obs"] for x in g]
+        difs = _dif_simulacion(sim)
         sobre = all(d > 0 for d in difs)
-        mejora = all(x["bss_ic95"][0] > 0 for x in g)
         st.markdown(
-            f"Probada en {PERIODO_PRUEBA}, con datos que no vio, para salidas a {', '.join(num(x['k'], 1).removesuffix(',0') for x in g[:-1])} y {num(g[-1]['k'], 1).removesuffix(',0')} volatilidades: "
+            f"Probada en {PERIODO_PRUEBA}, con datos que no vio, para salidas a {', '.join(num(x['k'], 1).removesuffix(',0') for x in g[:-1])} y {num(g[-1]['k'], 1).removesuffix(',0')} volatilidades ({VOL_52S}): "
             f"dijo {lista('prob_media')} y pasó {lista('tasa_obs')}. "
-            + (f"Sobreestima de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos" if sobre else "No muestra un sesgo claro")
-            + (", pero aun así supera a una tasa constante." if mejora else "."))
+            + (f"Sobreestima de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos." if sobre else "No muestra un sesgo claro."))
         tabla = pd.DataFrame([{"Distancia de la salida": _vol(x["k"]), "La simulación dijo": pct(x["prob_media"]),
-                               "Pasó de verdad": pct(x["tasa_obs"]),
-                               "Mejora frente a una tasa constante": f"{num(x['bss'], 2)} (IC95 [{num(x['bss_ic95'][0], 2)}; {num(x['bss_ic95'][1], 2)}])"}
+                               "Pasó de verdad": pct(x["tasa_obs"])}
                               for x in g])
         izq, der = st.columns([1, 1])
         with izq:
             st.dataframe(tabla, hide_index=True, width="stretch", column_config={
                 "La simulación dijo": st.column_config.TextColumn("La simulación dijo", help=TOOLTIPS["simulación"]),
-                "Pasó de verdad": st.column_config.TextColumn("Pasó de verdad", help=TOOLTIPS["calibración"]),
-                "Mejora frente a una tasa constante": st.column_config.TextColumn("Mejora frente a una tasa constante",
-                                                                                  help=TOOLTIPS["mejora frente a una tasa constante"])})
+                "Pasó de verdad": st.column_config.TextColumn("Pasó de verdad", help=TOOLTIPS["calibración"])})
             st.caption(f"{g[0]['n_origenes']:,}".replace(",", ".") + f" fechas de partida, horizonte de {sim['horizonte_semanas']} semanas. "
                        + f"Cada punto del gráfico es un tramo de unas {g[0]['calibracion'][0]['n']} fechas.")
         with der:
