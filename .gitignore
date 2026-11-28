@@ -6,6 +6,10 @@ __pycache__/
 data/raw/
 *.env
 entrega_1/.claude/
+# Trabajo interno (no se versiona ni se entrega)
 .claude/
 .docs/
 .superpowers/
+docs/superpowers/
+docs/plans/
+docs/revisiones/

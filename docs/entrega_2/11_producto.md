@@ -2,6 +2,21 @@
 
 Las demás secciones de este documento las completa la documentación del producto.
 
+## Arquitectura
+
+![Diagrama de arquitectura](../../entregables/entrega_2/assets/diagrama_arquitectura.png)
+
+Fuente editable: [`arquitectura.drawio`](arquitectura.drawio).
+
+Tres componentes:
+
+1. **Dashboard** en Streamlit Cloud: https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/ . Solo habla con la API.
+2. **API FastAPI** en Render: https://asistente-api-srpx.onrender.com . Carga el modelo (`app/modelo/modelo.joblib`) y lee `data/produccion`. Es pública en `/estado`, `/serie`, `/riesgo`, `/lecturas` y `/modelo`. Pide código de acceso en `/decisiones` y `/niveles`, que guardan en Supabase.
+   - También son abiertas, sin credencial, `/docs` (Swagger) y `/openapi.json` (el esquema de la API). Es una decisión: la API es de uso académico y no expone datos de usuarios.
+   - CORS está abierto a cualquier origen (`Access-Control-Allow-Origin: *`; valor por defecto de `CORS_ORIGINS`). Para restringirlo, defina `CORS_ORIGINS` en Render con una lista separada por comas.
+   - `/lecturas`, `/riesgo` y `/serie` son abiertas y, con `SEC_USER_AGENT` definido, un ticker fuera de la piloto dispara en cualquiera de ellas una descarga a EDGAR a demanda (con caché de 24 horas). No hay límite de uso por cliente: decisión declarada, con riesgo bajo por el plan gratuito y el ritmo máximo de la SEC; si se abusara, el efecto es lentitud o un error en esa ruta.
+3. **Tarea diaria** en GitHub Actions: descarga yfinance y EDGAR, recalcula y sube `data/produccion`. Ese push redespliega Render y Streamlit.
+
 ## Despliegue
 
 Esta guía conecta el repositorio con las cuentas gratuitas que usa el producto: Supabase (base de datos), Render (API), Streamlit Community Cloud (dashboard) y GitHub Actions (tarea diaria). Ningún valor secreto se escribe en el repositorio: se pegan solo en los paneles que se indican.
@@ -79,7 +94,7 @@ Esta guía conecta el repositorio con las cuentas gratuitas que usa el producto:
    5. Dos PUT seguidos del mismo alias y ticker dejan una sola fila con `actualizado` distinto (el upsert actualiza y no duplica).
    6. Con una clave sin permisos (la pública anon o `sb_publishable_`) `/estado` debe dar `supabase_ok: false` y `/decisiones` 503. Con `SUPABASE_URL` inválida, `/estado` responde 200 en menos de 5 s con `false` y el arranque no falla.
 6. EDGAR a demanda (con `SEC_USER_AGENT` en Render): una lectura de un ticker fuera de la piloto con un nivel en unidad `pe` debe calcular el P/E implícito.
-7. Memoria en Render: tras unas 5 llamadas a `POST /lecturas` (tickers distintos, uno fuera de la piloto), abre el servicio → "Metrics" → "Memory" y registra aquí el pico. Esperado: menos de 512 MB (el límite del plan gratuito; esta cifra no pudo confirmarse en la documentación de Render: contrástala con el tipo de instancia que muestra tu panel). Pico registrado: _pendiente_.
+7. Memoria en Render: tras unas 5 llamadas a `POST /lecturas` (tickers distintos, uno fuera de la piloto), abre el servicio → "Metrics" → "Memory" y registra aquí el pico. Esperado: menos de 512 MB (el límite del plan gratuito; esta cifra no pudo confirmarse en la documentación de Render: contrástala con el tipo de instancia que muestra tu panel). Pico registrado: no registrado (no hay medición en el repositorio ni en su historial; se mide en el panel de Render al hacer la prueba).
 8. Falla controlada (en un fork o rama de prueba): corre el workflow con `SEC_USER_AGENT` vacío. Esperado: "Descargar y recalcular" falla, "Commit" se omite, "Keep-alive" corre y `git log -1 -- data/produccion/estado.json` no cambia.
 
 ### 8. Si algo falla
@@ -96,4 +111,4 @@ Esta guía conecta el repositorio con las cuentas gratuitas que usa el producto:
 ### Arranque en frío y memoria
 
 - Render gratuito duerme el servicio tras unos 15 minutos sin tráfico; el despertar toma cerca de 1 minuto.
-- En local la API arranca en unos 2 s y usa unos 250 MB (cota inferior); la cifra de Render se registra en la sección 7, paso 7.
+- En local la API arranca en unos 2 s y usa unos 250 MB (cota inferior); la cifra de Render no está registrada (ver la sección 7, paso 7).

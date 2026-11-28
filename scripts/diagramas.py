@@ -66,8 +66,11 @@ def diagrama_bloques(destino):
     b7 = _caja(ax, xs[6], y1, w, h, "7. Modelos", ["árbol de decisión", "SVM lineal", "SVM RBF", "+ referencias"], C_MODELO)
     for a_, b_ in zip((b1, b2, b3, b4, b5, b6), (b2, b3, b4, b5, b6, b7)):
         _flecha(ax, a_["der"], b_["izq"])
-    ax.text(0.15, 0.12, "2009 se usa para calentar σ252 (252 sesiones); la brecha quita las últimas 60 sesiones antes de cada corte, "
-            "así que el entrenamiento efectivo es 2010–2014. No aplican la codificación (no hay categóricas) ni la imputación (se descartan filas).", fontsize=8, color=C_BORDE, ha="left", va="bottom")
+    # Etiquetas de lo que NO se aplica (nb05 §6.4): codificación (sin categóricas) y normalización min-max (se usa z-score)
+    for caja, txt in ((b4, "codificación de categóricas:\nno aplica (sin categóricas)"), (b6, "normalización (min-max):\nno se usa (z-score)")):
+        ax.text(caja["arr"][0], caja["arr"][1] + 0.1, txt, ha="center", va="bottom", fontsize=8, style="italic", color=C_BORDE, linespacing=1.3)
+    ax.text(0.15, 0.12, "2009 se usa para calentar σ252 (252 sesiones). Selección: entrena 2010–2014 (la brecha quita las últimas 60 sesiones antes de cada corte) y valida 2015–2018.\n"
+            "El modelo final se reentrena con 2010–2018 (también sin las últimas 60 sesiones) y se mide en 2019+. No aplica la imputación (se descartan filas).", fontsize=8, color=C_BORDE, ha="left", va="bottom", linespacing=1.4)
 
     # Fila inferior: dos ramas que confluyen en la API y el dashboard
     y2, hr = 1.0, 1.35

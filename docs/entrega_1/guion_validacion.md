@@ -37,6 +37,8 @@ Después de las siete tareas: "¿Viste el aviso de que la herramienta solo está
 
 Escala de 1 a 5 (1 = nada de acuerdo, 5 = totalmente de acuerdo). Se pide una frase que explique cada puntaje. La numeración se mantiene porque el KPI 5 de `01_negocio.md` la usa: cuentan 2.1 a 2.6 y 2.9; el 2.7 mide preferencia por el control y el 2.8 está formulado al revés.
 
+> Nota del 2026-11-27 (el texto de arriba es el registro del 2026-10-18 y no se reescribe): el KPI 5 de `01_negocio.md` ya no usa estos ítems 2.x. Hoy mide los ítems 6.1 a 6.7 de la hoja de la sesión 3 (`docs/entrega_2/12_sesiones/hoja_sesion3.md`), los mismos de la línea base de la sesión 2.
+
 | # | Afirmación | Dimensión |
 |---|---|---|
 | 2.1 | Entiendo qué significa cada uno de los seis niveles, en precio y en múltiplo. | Claridad |

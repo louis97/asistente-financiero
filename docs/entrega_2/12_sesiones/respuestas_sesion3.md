@@ -1,6 +1,6 @@
 # Respuestas de la sesión 3 (anonimizadas)
 
-Una fila por pregunta de `hoja_sesion3.md`; "sin respuesta" si se saltó. Se llena tras la sesión.
+Una fila por pregunta de `hoja_sesion3.md`; "sin respuesta" si se saltó. Se llena tras la sesión (por realizar; no hay respuestas todavía). "Lo usaría" (KPI 5) = B8 a) o b), o B9 de 4 o 5, definido antes de la sesión.
 
 | Pregunta | Participante 1 | Participante 2 |
 |---|---|---|
