@@ -97,3 +97,7 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
 - **Definición técnica:** «que el precio baje hasta la entrada en 60 días hábiles antes de subir una volatilidad» (línea de escape a 1 volatilidad, `K_SUP`); vive en `textos.py` y la reutilizan el glosario y el tooltip de la columna.
 - **Tres escalas de volatilidad, cada una definida donde se usa:** 60 días hábiles en la columna técnica, un año con las últimas 52 semanas en la prueba de la simulación y anual en el panel de riesgo.
 - **Se quita** la comparación «mejor que una tasa constante» del plegable de la simulación: la tasa es la de 2011–2013, que el propio notebook 08 llama vieja.
+
+## Regla de H0 del modelo frente a la línea base (2026-11-28)
+- **Decisión:** en esa comparación H1 es de superioridad (ΔAUC > 0) y se rechaza H0 solo si el límite inferior del IC95 supera 0; quedó aclarado en `04_enfoque_analitico.md` (líneas 15 y 167) sin cambiar la regla de las demás pruebas. El notebook 07 ya la usaba antes de medir la prueba (commit 8b1bd0d, 2026-11-16).
+- **Efecto:** con la regla bilateral el resultado sería "se rechaza H0: peor que la línea base"; la decisión de negocio no cambia (no accionable). P4 conserva el IC bilateral y da lo mismo con las dos reglas (los 7 IC cruzan 0).

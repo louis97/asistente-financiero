@@ -56,19 +56,19 @@ El ganador se reentrena con 2010 a 2018 y se mide una sola vez. Los tres primero
 | Línea base decil × k | 0,7712 | 0,1504 | 0 | `prueba.linea_base` |
 | Tasa constante | 0,5000 | 0 | | `prueba.tasa_constante` |
 
-- **El árbol no supera la línea base por decil.** H1 es que el árbol ordena mejor; el IC queda entero por debajo de 0, es decir, peor, así que no se rechaza H0, y la decisión de negocio es "no accionable" (`decision_modelo`). BSS frente a la línea base: −0,0018 [−0,0088; +0,0032]. Sí supera a la tasa constante (ΔAUC +0,2529; `contra_tasa_constante`), que es poco exigente.
+- **El árbol no supera la línea base por decil.** ΔAUC −0,0183: el IC queda entero por debajo de 0, es decir, peor; no se rechaza H0 y la decisión de negocio es "no accionable" (detalle en "Prueba del ganador"; `decision_modelo`). BSS frente a la línea base: −0,0018 [−0,0088; +0,0032]. Sí supera a la tasa constante (ΔAUC +0,2529; `contra_tasa_constante`), que es poco exigente.
 - Ningún otro candidato llega al umbral de 0,03. El IC de la logística excluye 0 por poco, queda lejos de 0,03, y no se ajustó por comparaciones múltiples.
 - **Casi todo lo explica saber `k`.** El AUC dentro de cada k del árbol es 0,5026 (k = 0,5) y 0,50 en los otros tres; media 0,5006. El SVM lineal tiene 0,5944, el RBF 0,5113 y la línea base 0,5684 (`auc_dentro_de_k`). El AUC de 0,75 del árbol viene de ordenar los k (cuanto más lejos el nivel, menos toca).
 - Calibración (ECE medio): árbol 3,85 pp, SVM lineal 3,90, SVM RBF 3,31, línea base 4,90 (`calibracion`).
-- Por año, el ΔAUC del árbol es negativo en 7 de 8 años (solo 2019, +0,0018, es positivo); su IC95 excluye 0 en 2022, 2023, 2025 y 2026, y el peor año es 2020 (−0,0523) (`decision_modelo.por_anio`).
 
 ### Prueba del ganador (plantilla del profesor)
 
 - **Paso 0, umbral práctico:** ΔAUC ≥ 0,03, fijado antes de la entrega 2 (`decision_modelo.umbral`).
-- **H0:** ΔAUC = 0 (AUC del árbol menos AUC de la línea base). **H1:** ΔAUC > 0, de superioridad. **α = 0,05.** Se rechaza H0 solo si el límite inferior del IC95 supera 0 (regla en [04_enfoque_analitico.md](../entrega_1/04_enfoque_analitico.md), plantilla de inferencia y §4.5).
+- **H0:** ΔAUC = 0 (AUC del árbol menos AUC de la línea base). **H1:** ΔAUC > 0, de superioridad. **α = 0,05.** Se rechaza H0 solo si el límite inferior del IC95 supera 0 (regla en [04_enfoque_analitico.md](../entrega_1/04_enfoque_analitico.md), plantilla de inferencia en la línea 15 y §4.4).
 - **Estimación:** ΔAUC −0,0183, IC95 por bootstrap de bloques de 60 fechas [−0,0261; −0,0120], igual de negativo con bloques de 20 y 120 (`decision_modelo.sensibilidad_bloque`). La decisión sale del bootstrap, no del p-value clásico, porque las filas dependen unas de otras.
-- **Supuestos** (matriz completa en el [notebook 07, §6](../../notebooks/07_modelos.ipynb)): filas vecinas casi copias (autocorrelación 0,883 a 1 sesión y −0,037 a 60), por eso el bloque de 60 fechas; los 4 `k` de una fecha y acción se parecen (correlación media 0,486), por eso cada bloque los lleva juntos; 1 898 fechas de prueba forman 32 bloques (`supuestos`).
-- **Decisiones:** estadística, no se rechaza H0; de negocio, no accionable (límite inferior −0,0261 frente a 0,03).
+- **Supuestos** (matriz completa en el [notebook 07, §6](../../notebooks/07_modelos.ipynb)): filas vecinas casi copias (autocorrelación mediana 0,883 a 1 sesión y −0,037 a 60), por eso el bloque de 60 fechas; los 4 `k` de una fecha y acción se parecen (correlación media 0,486), por eso cada bloque los lleva juntos; 1 898 fechas de prueba forman 32 bloques (`supuestos`).
+- **Por año:** el ΔAUC es negativo en 7 de 8 años (solo 2019, +0,0018, es positivo); su IC95 excluye 0 en 2022, 2023, 2025 y 2026, y el peor año es 2020 (−0,0523) (`decision_modelo.por_anio`).
+- **Decisiones:** H1 es que el árbol ordena mejor y el IC queda entero por debajo de 0 (peor), así que no se rechaza H0; de negocio, no accionable (límite inferior −0,0261 frente a 0,03).
 
 ## Evaluación cualitativa
 
