@@ -173,7 +173,7 @@ def _como_leer_simulacion(res):
         if not p or p.get("prob") is None:
             continue
         difs = _dif_simulacion((res.get("modelo") or {}).get("simulacion_prueba"))
-        prueba = f"; desde 2019 prometió de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos de más" if difs and min(difs) > 0 else ""
+        prueba = f"; desde 2019 prometió de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos de más. Léela como optimista" if difs and min(difs) > 0 else ""
         return COMO_LEER_SIMULACION.format(ticker=lec["ticker"], p=pct(p["prob"]), precio=usd(n["precio"]),
                                            rango=rango(p["ic_lo"], p["ic_hi"]), prueba=prueba)
     return ""
@@ -388,7 +388,7 @@ def recuadro_desempeno(modelo):
         c3.metric("ΔAUC (modelo − línea base)", num(m["delta_auc"], 3), help=TOOLTIPS["ΔAUC"])
         c3.caption(f"IC95 [{num(m['delta_auc_ic95'][0], 3)}; {num(m['delta_auc_ic95'][1], 3)}]")
         c4.metric("Brier (calibración)", num(m["brier"], 3), help=TOOLTIPS["Brier"])
-        c4.caption(f"Frente a una tasa constante: mejora {num(m['bss'], 3)} (IC95 [{num(m['bss_ic95'][0], 3)}; "
+        c4.caption(f"Frente a la tasa promedio del entrenamiento: mejora {num(m['bss'], 3)} (IC95 [{num(m['bss_ic95'][0], 3)}; "
                    f"{num(m['bss_ic95'][1], 3)}]). Frente a la línea base: {num(m['bss_vs_linea_base'], 3)} "
                    f"(IC95 [{num(m['bss_vs_linea_base_ic95'][0], 3)}; {num(m['bss_vs_linea_base_ic95'][1], 3)}]).")
         tramos = modelo["calibracion_prueba"]

@@ -214,7 +214,7 @@ El orden es alfabético (los números y letras griegas se ordenan por su nombre:
 
 **σ252 diaria (volatilidad anualizada)** · Desviación estándar de los retornos diarios de las últimas 252 sesiones (un año bursátil). nb03 §0.3 y nb04 §4.
 
-**simulación de salidas** · Reconstruir muchos futuros posibles de un año repitiendo trozos seguidos de 12 semanas del pasado de la acción, y contar en qué fracción de esos años el cierre semanal llega al nivel de salida. No es un pronóstico: es lo que habría pasado si el futuro repitiera el pasado de esa acción. El XLP solo alinea las fechas; no cambia la probabilidad (notebook 08).
+**simulación de salidas** · Reconstruir muchos futuros posibles de un año repitiendo segmentos seguidos de 12 semanas del pasado de la acción, y contar en qué fracción de esos años el cierre semanal llega al nivel de salida. No es un pronóstico: es lo que habría pasado si el futuro repitiera el pasado de esa acción. El XLP solo alinea las fechas; no cambia la probabilidad (notebook 08).
 
 **sobreajuste (*overfitting*)** · Un modelo o un procedimiento aprende el ruido de los datos y no la señal; funciona bien en lo que ya vio y falla en lo nuevo. Se controla con corte cronológico, Bonferroni/Holm y validación en datos distintos a los del ajuste. Ver también **data snooping**.
 

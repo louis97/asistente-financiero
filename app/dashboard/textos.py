@@ -12,7 +12,8 @@ ALGORITMOS = {"arbol": "árbol de decisión", "svm_lineal": "SVM lineal", "svm_r
 PERIODO_PRUEBA = "2019 en adelante"
 
 # Definiciones que se reutilizan (una sola redacción)
-DEF_TECNICA = "que el precio baje hasta la entrada en los 60 días hábiles siguientes antes de subir una volatilidad"
+EN_60D = "en 60 días hábiles antes de subir una volatilidad"
+DEF_TECNICA = f"que el precio baje hasta la entrada {EN_60D}"
 VOL_60D = "1 volatilidad = lo que la acción se mueve típicamente en 60 días hábiles"
 VOL_52S = "1 volatilidad = lo que la acción se mueve en un año, medido con sus últimas 52 semanas"
 
@@ -92,9 +93,9 @@ TOOLTIPS = {
 }
 
 # Líneas «Cómo leer» bajo la tabla (se arman con los datos de la respuesta)
-COMO_LEER_TECNICA = ("**Cómo leer la columna técnica:** para «{nombre}» el modelo da {p} de que el precio baje a {precio} en 60 días hábiles "
-                     "antes de subir una volatilidad{vol}. La línea base, lo que pasó antes con niveles a esa distancia en épocas de volatilidad "
+COMO_LEER_TECNICA = ("**Cómo leer la columna técnica:** para «{nombre}» el modelo da {p} de que el precio baje a {precio} "
+                     f"{EN_60D}{{vol}}. La línea base, lo que pasó antes con niveles a esa distancia en épocas de volatilidad "
                      "parecida, da {base}. El rango {rango} es lo que de verdad pasó desde 2019 cuando el modelo daba probabilidades de ese tamaño.")
 COMO_LEER_SIMULACION = ("**Cómo leer la columna de simulación:** si el futuro repitiera segmentos del pasado de {ticker}, en {p} de los años armados "
                         "al azar el precio llega a {precio}. La precisión del cálculo ({rango}) dice cuánto cambiaría al repetirla, no lo que puede "
-                        "fallar{prueba}. Léela como optimista.")
+                        "fallar{prueba}.")
