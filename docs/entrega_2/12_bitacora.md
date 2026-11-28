@@ -12,7 +12,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 
 ## Interacción 1 (entrevista y formulario de diagnóstico)
 - **Fecha y modalidad:** 2026-10-17. Entrevista y formulario.
-- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (problema actual de análisis, ver arriba). Producto: no consta. Enfoque: no consta. Resultados: no consta. **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (problema actual de análisis, ver arriba). Producto: no consta. Enfoque: no consta. Resultados: no consta.
 - **Participantes:** participante 1 / participante 2 (anónimos).
 - **Qué se mostró o preguntó:** el problema actual de análisis de acciones: tiempo, ventanas abiertas, demora tras un reporte y registro de decisiones.
 - **Acuerdos** (problema, producto, enfoque, resultados): ver `docs/entrega_1/evidencia_diagnostico.md` y `docs/entrega_1/01_negocio.md` §1.7.
@@ -21,7 +21,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 
 ## Interacción 2 (2026-10-18, asíncrona)
 - **Fecha y modalidad:** 2026-10-18, por mensajería; pantalla de ejemplo (primera versión) y formulario.
-- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: no consta. Producto: sí (pantalla de ejemplo). Enfoque: no consta. Resultados: no consta. **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: no consta. Producto: sí (pantalla de ejemplo). Enfoque: no consta. Resultados: no consta.
 - **Participantes:** participante 1 (anónimo).
 - **Qué se mostró o preguntó:** la pantalla de ejemplo y el formulario de validación. El formulario no se respondió; el participante dio 14 observaciones libres.
 - **Acuerdos** (problema, producto, enfoque, resultados): cinco hallazgos (conceptos sin explicar, pantalla sobrecargada, niveles pensados en %, expectativa de un veredicto, formulario atado al contexto); detalle en `docs/entrega_1/validacion_stakeholder.md`.
@@ -30,7 +30,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 
 ## Interacción 3 (sesión 2)
 - **Fecha y modalidad:** 2026-11-26, asíncrona y virtual: cada participante respondió por escrito la hoja de la sesión 2 (`docs/entrega_2/12_sesiones/hoja_sesion2.md`), sin audio ni llamada. Las respuestas anónimas están en `docs/entrega_2/12_sesiones/respuestas_sesion2.md`.
-- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (A1 a A3, B1 a B5). Producto: sí (ítems 6.1 a 6.7 sobre la pantalla de ejemplo, D1). Enfoque: no consta. Resultados: sí (C1 a C3, valor de esperar en un nivel de compra). **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (A1 a A3, B1 a B5). Producto: sí (ítems 6.1 a 6.7 sobre la pantalla de ejemplo, D1). Enfoque: no consta. Resultados: sí (C1 a C3, valor de esperar en un nivel de compra).
 - **Participantes:** participante 1 / participante 2 (anónimos).
 - **Qué se mostró o preguntó:** 12 preguntas de selección: qué quiere lograr (A1 a A3), cómo analiza hoy (B1 a B5, con los ítems 6.1 a 6.7 sobre la pantalla de ejemplo), cuánto vale esperar en un nivel de compra (C1 a C3) y si encontró los datos de la pantalla (D1).
 - **Acuerdos** (problema, producto, enfoque, resultados):
@@ -90,7 +90,7 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
 - **Alias y código:** la herramienta pide un alias y un código (entregado por canal privado); el aviso hablaba solo de un apodo. El 2026-11-27 se cambió el aviso (`aviso_autorizacion.md`, líneas 6-7): ahora dice alias y código de acceso, y que la supresión de lo guardado en Supabase se hace a mano. La hoja de la sesión 3 ya lo decía. Si algún participante ya autorizó con el texto anterior, el usuario decide si se le reenvía el aviso.
 - **Motivo de la decisión opcional:** la nota del registro no es obligatoria; una decisión sin nota cuenta como registrada en el KPI 4.
 - **Mockup frente a la app:** el mockup decía "modelo SVM" y horizonte "3 años (editable)"; la app usa un árbol y 52 semanas fijas, y no muestra la fecha del último reporte. La app es la fuente de verdad.
-- **Referencia simple en salidas:** la tabla de salidas solo muestra el error de simulación; la línea base y el rango de calibración están en las entradas.
+- **Referencia simple en salidas:** la columna de simulación muestra solo la precisión del cálculo; la línea base y el rango observado desde 2019 son de las entradas. Lo que puede fallar la simulación lo dice su prueba (línea «Cómo leer» y plegable).
 
 ## Cómo leer las probabilidades en la pantalla (2026-11-28)
 - **Decisión:** la tabla lleva dos líneas «Cómo leer» (técnica y simulación) armadas con los datos de la respuesta; reemplazan el pie anterior. Los rótulos pasan a «rango observado desde 2019» (antes «rango de la calibración histórica») y «precisión del cálculo» (antes «error de simulación»).
