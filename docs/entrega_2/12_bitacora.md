@@ -5,13 +5,14 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 ## Resumen de las 4 interacciones
 | # | Fecha | Modalidad | Estado | Evidencia |
 |---|---|---|---|---|
-| 1 | fecha por confirmar (entrevista y formulario de diagnóstico) | entrevista y formulario | hecha | `docs/entrega_1/evidencia_diagnostico.md` |
+| 1 | 2026-10-17 (entrevista y formulario de diagnóstico) | entrevista y formulario | hecha | `docs/entrega_1/evidencia_diagnostico.md` |
 | 2 | 2026-10-18 | asíncrona, pantalla de ejemplo (primera versión) | hecha | `docs/entrega_1/validacion_stakeholder.md` |
 | 3 | 2026-11-26 (sesión 2) | asíncrona y virtual | hecha | `docs/entrega_2/12_sesiones/respuestas_sesion2.md` |
-| 4 | (sesión 3: 25 o 26 nov) | presencial o asíncrona | planeada | `docs/entrega_2/12_sesiones/respuestas_sesion3.md` |
+| 4 | por confirmar (sesión 3; la fecha del 25 o 26 nov no se cumplió) | por confirmar | por realizar | `docs/entrega_2/12_sesiones/respuestas_sesion3.md` |
 
 ## Interacción 1 (entrevista y formulario de diagnóstico)
-- **Fecha y modalidad:** fecha por confirmar (la evidencia no la registra); entrevista y formulario.
+- **Fecha y modalidad:** 2026-10-17. Entrevista y formulario.
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (problema actual de análisis, ver arriba). Producto: no consta. Enfoque: no consta. Resultados: no consta. **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
 - **Participantes:** participante 1 / participante 2 (anónimos).
 - **Qué se mostró o preguntó:** el problema actual de análisis de acciones: tiempo, ventanas abiertas, demora tras un reporte y registro de decisiones.
 - **Acuerdos** (problema, producto, enfoque, resultados): ver `docs/entrega_1/evidencia_diagnostico.md` y `docs/entrega_1/01_negocio.md` §1.7.
@@ -20,6 +21,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 
 ## Interacción 2 (2026-10-18, asíncrona)
 - **Fecha y modalidad:** 2026-10-18, por mensajería; pantalla de ejemplo (primera versión) y formulario.
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: no consta. Producto: sí (pantalla de ejemplo). Enfoque: no consta. Resultados: no consta. **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
 - **Participantes:** participante 1 (anónimo).
 - **Qué se mostró o preguntó:** la pantalla de ejemplo y el formulario de validación. El formulario no se respondió; el participante dio 14 observaciones libres.
 - **Acuerdos** (problema, producto, enfoque, resultados): cinco hallazgos (conceptos sin explicar, pantalla sobrecargada, niveles pensados en %, expectativa de un veredicto, formulario atado al contexto); detalle en `docs/entrega_1/validacion_stakeholder.md`.
@@ -28,6 +30,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 
 ## Interacción 3 (sesión 2)
 - **Fecha y modalidad:** 2026-11-26, asíncrona y virtual: cada participante respondió por escrito la hoja de la sesión 2 (`docs/entrega_2/12_sesiones/hoja_sesion2.md`), sin audio ni llamada. Las respuestas anónimas están en `docs/entrega_2/12_sesiones/respuestas_sesion2.md`.
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (A1 a A3, B1 a B5). Producto: sí (ítems 6.1 a 6.7 sobre la pantalla de ejemplo, D1). Enfoque: no consta. Resultados: sí (C1 a C3, valor de esperar en un nivel de compra). **(Por confirmar por el usuario: inferido de los textos existentes, no dicho por el usuario.)**
 - **Participantes:** participante 1 / participante 2 (anónimos).
 - **Qué se mostró o preguntó:** 12 preguntas de selección: qué quiere lograr (A1 a A3), cómo analiza hoy (B1 a B5, con los ítems 6.1 a 6.7 sobre la pantalla de ejemplo), cuánto vale esperar en un nivel de compra (C1 a C3) y si encontró los datos de la pantalla (D1).
 - **Acuerdos** (problema, producto, enfoque, resultados):
@@ -40,15 +43,17 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 - **Cambios aplazados o rechazados y su razón:** A1 b, c, d y A2 a, c, d no se adoptan como objetivos (menos de dos votos; las dos de un voto quedan como opciones). Sin cambio en las metas de los KPI (ver la nota bajo la tabla). Limitaciones: dos personas, una es el autor; las respuestas son declaradas, no medidas; la modalidad asíncrona impidió aclarar C1 en el momento.
 
 ## Interacción 4 (sesión 3)
-- **Fecha y modalidad:**
+Estado: por realizar; se hará con el dashboard publicado (`docs/entrega_2/12_sesiones/hoja_sesion3.md`). Al terminar, llenar `docs/entrega_2/12_sesiones/respuestas_sesion3.md` y esta sección. No hay respuestas ni acuerdos todavía.
+- **Fecha y modalidad:** (por llenar: fecha real y modalidad)
+- **Temas tratados** (problemática / producto / enfoque / resultados): (por llenar: sí o no se trató cada uno)
 - **Participantes:** participante 1 / participante 2 (anónimos).
-- **Qué se mostró o preguntó:**
+- **Qué se mostró o preguntó:** (por llenar; la hoja cubre uso con reloj, ítems 6.1 a 6.7, B8 y B9, C1 a C5 y D)
 - **Acuerdos** (problema, producto, enfoque, resultados):
 - **Cambios aplicados** (archivo y sección):
 - **Cambios aplazados o rechazados y su razón:**
 
 ## Definición de la problemática (acuerdo sobre la organización)
-Correo al profesor con la solicitud de aprobar la organización como grupo de inversión con stakeholder identificado, y su respuesta (resumir sin nombres; si no hay respuesta, declarar "se continúa como si fuera positiva").
+El profesor autorizó el trabajo individual el 2026-10-14 (README).
 
 ## Referencia previa de la línea base (entrevista de diagnóstico)
 KPI 2 (cambios de pantalla): rango previo 2–15 (colega: 10–15; autor: 2 o más); en la sesión 2 ambos respondieron 3–5 (B2). KPI 1: 2–3 horas por ciclo, unidad por activo pendiente (B1). KPI 4: 0 % (en la sesión 2 el participante 1 declaró lo contrario; ver la nota bajo la tabla).
@@ -68,7 +73,9 @@ Notas de la línea base (sesión 2):
 - KPI 5: la meta (4 o más en cada ítem) no se cumple en la línea base en los ítems 6.1, 6.3, 6.4 y 6.5 del participante 1 y en 6.5 y 6.6 del participante 2; es lo esperado antes de usar el dashboard y la sesión 3 repite los mismos ítems.
 - KPI 1: la línea base por acción (48 y 150 min) es de la sesión 2 y reemplaza el supuesto de la entrega 1 de que un ciclo cubre una acción (2 a 3 horas); la meta (menos de 5 minutos) no cambia.
 
-Nota: la parte del KPI 5 "proporción que lo usaría" no tiene línea base (solo se pregunta en la sesión 3).
+Nota: la parte del KPI 5 "proporción que lo usaría" no tiene línea base (solo se pregunta en la sesión 3). Definición fijada antes de la sesión 3: lo usaría quien marque B8 a) o b), o B9 de 4 o 5.
+
+Nota (KPI 3): se mide con `data/produccion/latencia.csv` (fecha de recálculo de la tarea diaria menos fecha del reporte). Hoy tiene 0 filas; no hay medición hasta que salga un reporte nuevo.
 
 Limitaciones: dos personas, una es el autor, los rangos son declarados, no medidos.
 
@@ -77,3 +84,16 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
 - **Causa:** desde el 2026-10-26 el dashboard decía "industria sin comparar" para las 21 empresas piloto: esos dos archivos se leían de la instantánea del 2026-10-12 y los pares quedaban con más de 14 días de desfase.
 - **Efecto medido:** con datos frescos entran 16 pares al percentil de industria (los otros 4 tienen P/E no calculable) con 2 días de desfase.
 - **Crecimiento:** los archivos de datos no se acumulan (cada día se reemplazan con la historia completa, que crece una fila por día o semana y por símbolo; los splits se unen sin duplicar). Lo que crece es el historial de git: cada commit diario guarda una copia nueva de los parquet de precios (cerca de 2 MB por día hábil). Decisión del autor: se mantiene así durante el curso y la tarea diaria se apaga cuando termine la calificación.
+
+## Notas de proceso y desviaciones conocidas de la sesión 3 (2026-11-27)
+- **Supresión de datos:** el aviso promete borrar respuestas, decisiones y niveles si el participante lo pide, pero la API no tiene ruta de borrado (solo `/decisiones` GET y POST, `/niveles` GET y PUT). El borrado es **manual en Supabase**, a cargo del autor.
+- **Alias y código:** la herramienta pide un alias y un código (entregado por canal privado); el aviso hablaba solo de un apodo. El 2026-11-27 se cambió el aviso (`aviso_autorizacion.md`, líneas 6-7): ahora dice alias y código de acceso, y que la supresión de lo guardado en Supabase se hace a mano. La hoja de la sesión 3 ya lo decía. Si algún participante ya autorizó con el texto anterior, el usuario decide si se le reenvía el aviso.
+- **Motivo de la decisión opcional:** la nota del registro no es obligatoria; una decisión sin nota cuenta como registrada en el KPI 4.
+- **Mockup frente a la app:** el mockup decía "modelo SVM" y horizonte "3 años (editable)"; la app usa un árbol y 52 semanas fijas, y no muestra la fecha del último reporte. La app es la fuente de verdad.
+- **Referencia simple en salidas:** la tabla de salidas solo muestra el error de simulación; la línea base y el rango de calibración están en las entradas.
+
+## Cómo leer las probabilidades en la pantalla (2026-11-28)
+- **Decisión:** la tabla lleva dos líneas «Cómo leer» (técnica y simulación) armadas con los datos de la respuesta; reemplazan el pie anterior. Los rótulos pasan a «rango observado desde 2019» (antes «rango de la calibración histórica») y «precisión del cálculo» (antes «error de simulación»).
+- **Definición técnica:** «que el precio baje hasta la entrada en 60 días hábiles antes de subir una volatilidad» (línea de escape a 1 volatilidad, `K_SUP`); vive en `textos.py` y la reutilizan el glosario y el tooltip de la columna.
+- **Tres escalas de volatilidad, cada una definida donde se usa:** 60 días hábiles en la columna técnica, un año con las últimas 52 semanas en la prueba de la simulación y anual en el panel de riesgo.
+- **Se quita** la comparación «mejor que una tasa constante» del plegable de la simulación: la tasa es la de 2011–2013, que el propio notebook 08 llama vieja.
