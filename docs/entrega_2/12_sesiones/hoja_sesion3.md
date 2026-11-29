@@ -6,11 +6,11 @@ Antes de empezar, lea el aviso de privacidad y marque su autorización. Use la h
 
 ## A. Uso con reloj (el autor o usted anotan con el reloj del teléfono)
 Anote una fila por cada empresa que analice (2 o 3):
-| Empresa (ticker) | Hora de inicio (pulsa Calcular) | Hora de fin (ve los 6 niveles, las 3 lecturas y el riesgo) | Minutos | Páginas o ventanas que abrió | ¿Lo logró? (sí / con ayuda / no) |
+| Empresa (ticker) | Hora de inicio (elige el ticker y pulsa Calcular por primera vez; no cuenta la espera de apertura) | Hora de fin (ve los 6 niveles, de ejemplo o editados, las 3 lecturas y el riesgo) | Minutos | Páginas o ventanas que abrió | ¿Lo logró? (sí / con ayuda / no) |
 |---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
+| ____ | | | | | |
+| ____ | | | | | |
+| ____ | | | | | |
 
 **A4. Anote una decisión** (una acción, un nivel y una nota de una línea) en la herramienta, con su alias y su código (los que le envió el autor; pulse **Calcular** otra vez tras iniciar sesión y baje a *Registro de decisión*). ¿La anotó? a) sí, sola · b) sí, con ayuda · c) no
 **A5. De las órdenes que puso esta semana en su casa de bolsa, ¿cuántas hay y cuántas quedaron anotadas en la herramienta?** ____ y ____ (si no puso ninguna, 0)
