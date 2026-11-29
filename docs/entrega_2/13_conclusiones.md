@@ -21,9 +21,9 @@ Cifras de `data/resultados/` y de la [bitácora](12_bitacora.md). La herramienta
 
 **Medición con dos usuarios (sesión 3), frente a la línea base declarada de la sesión 2** (uno de los dos es el autor, que construyó la herramienta; asociación, no causa):
 
-- Minutos por acción (mediana): 4 y 1, frente a 150 y 48; meta menos de 5.
-- Páginas o ventanas por acción (máximo): 2 y 2, frente a 3 a 5; meta 1.
-- Confianza media (1 a 5): 3,57 y 4,14, frente a 3,43 y 4,43; meta 4 o más.
+- Minutos por acción (mediana): colega 4 y autor 1, frente a 150 y 48 (colega y autor); meta menos de 5.
+- Páginas o ventanas por acción (máximo): 2 en el colega y 2 en el autor, frente a 3 a 5; meta 1.
+- Confianza media (1 a 5): colega 3,57 y autor 4,14, frente a 3,43 y 4,43 (colega y autor); meta 4 o más.
 - Los demás KPI y su detalle: bitácora, "Mediciones de los KPI" (el KPI 3 sigue sin medición).
 
 **Razón beneficio/costo:** 0,78 (mínimo), 1,26 (central) y 1,97 (máximo). Es una estimación a partir de las respuestas de la sesión 2. El beneficio viene de un solo participante. **No es una medición** (`nb07.json`, `valor.rango_sesion_2`).
@@ -44,4 +44,4 @@ Fuentes: [07_conclusiones.md](../entrega_1/07_conclusiones.md).
 
 *Nota del 2026-11-28 (cierra la promesa de la entrega 1):* los 7 indicadores técnicos tampoco aportan con modelos no lineales. Sumarlos baja el BSS medio de validación del árbol de 0,1674 a 0,1575 y el del SVM RBF de 0,1668 a 0,1640, y el límite inferior del IC95 de la diferencia queda bajo 0 en ambos (la regla pedía al menos 0,005) ([10_modelos.md](10_modelos.md), `nb07.json`, `sensibilidad_indicadores`).
 
-**Lo que el producto aporta igual:** seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones en una pantalla. La sesión 3 midió la parte de uso: rápido, pero la probabilidad de entrada "informa, no cambia lo que haría" (C1, en los dos) y para el participante 2 la herramienta sirve más para no saltarse la revisión del P/E que para el momento de compra. Con n = 2 no se concluye más.
+**Lo que el producto aporta igual:** seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones en una pantalla. La sesión 3 midió la parte de uso: rápido, pero la probabilidad de entrada "informa, no cambia lo que haría" (C1, en los dos) y para el autor la herramienta sirve más para no saltarse la revisión del P/E que para el momento de compra. Con n = 2 no se concluye más.
