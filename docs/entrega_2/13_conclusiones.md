@@ -7,7 +7,7 @@ Cifras de `data/resultados/` y de la [bitácora](12_bitacora.md). La herramienta
 ## 1. ¿Se cumplieron los objetivos?
 
 - **Construido y desplegado, sí.** [API](https://asistente-api-srpx.onrender.com/estado) (`supabase_ok: true`) y [dashboard](https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/) respondieron el 2026-11-27 (el dashboard responde tras una redirección de cookie de Streamlit; abrir en el navegador para verlo). Detalle: [11_producto.md](11_producto.md).
-- **Medido con la herramienta, en parte.** Sesión 3 del 2026-11-29, con reloj y dos participantes (uno es el autor): tiempo por acción con mediana de 4 y 1 min (meta menos de 5, cumplida); páginas o ventanas, máximo 2 (meta 1, no cumplida); puntaje medio 3,57 y 4,14 (meta 4 en cada ítem, no cumplida; el ítem 6.4 fue 2 y 1); "lo usaría": 1 de 2. Son señales de dos personas, no estadísticas ni causa (bitácora, interacción 4).
+- **Medido con la herramienta, en parte:** en la sesión 3 (2026-11-29, dos participantes, uno es el autor) el tiempo por acción cumplió la meta; las ventanas y la confianza no (§3 y bitácora, interacción 4).
 - El KPI 3 tampoco tiene medición: `data/produccion/latencia.csv` tiene 0 filas de datos.
 
 ## 2. Mayores dificultades
@@ -44,4 +44,4 @@ Fuentes: [07_conclusiones.md](../entrega_1/07_conclusiones.md).
 
 *Nota del 2026-11-28 (cierra la promesa de la entrega 1):* los 7 indicadores técnicos tampoco aportan con modelos no lineales. Sumarlos baja el BSS medio de validación del árbol de 0,1674 a 0,1575 y el del SVM RBF de 0,1668 a 0,1640, y el límite inferior del IC95 de la diferencia queda bajo 0 en ambos (la regla pedía al menos 0,005) ([10_modelos.md](10_modelos.md), `nb07.json`, `sensibilidad_indicadores`).
 
-**Lo que el producto aporta igual:** seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones en una pantalla. La sesión 3 midió la parte de uso: rápido (1 a 4 min por acción), pero la probabilidad de entrada "informa, no cambia lo que haría" (C1, en los dos) y el valor percibido es más la revisión del P/E que el momento de compra. Con n = 2 no se concluye más.
+**Lo que el producto aporta igual:** seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones en una pantalla. La sesión 3 midió la parte de uso: rápido (1 a 4 min por acción), pero la probabilidad de entrada "informa, no cambia lo que haría" (C1, en los dos) y para el participante 2 la herramienta sirve más para no saltarse la revisión del P/E que para el momento de compra. Con n = 2 no se concluye más.
