@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from app.dashboard.cliente import ErrorAcceso, ErrorServicio, ErrorValidacion
-from app.dashboard.textos import (ALGORITMOS, COMO_LEER_SIMULACION, COMO_LEER_TECNICA, ESCALERA_ARBOL, NOMBRES_NIVEL, DISCLAIMER, GLOSARIO_BOLSILLO,
+from app.dashboard.textos import (ALGORITMOS, COMO_LEER_SIMULACION, COMO_LEER_TECNICA, ESCALERA_ARBOL, NOMBRES_NIVEL, TOOLTIP_AUC_ESCALERA, DISCLAIMER, GLOSARIO_BOLSILLO,
                                   LEYENDA_ASESORIA, NOTA_FUNDAMENTAL, PERIODO_PRUEBA, PREGUNTAS, SUBTITULO_BANNER, TOOLTIPS, VOL_52S)
 
 # Paleta del mockup (validada con el validador de dataviz: azul y naranja separables con visión normal y con daltonismo)
@@ -153,6 +153,34 @@ def _dif_simulacion(sim):
     return [x["prob_media"] - x["tasa_obs"] for x in (sim or {}).get("por_k", [])]
 
 
+def _escalera(modelo):
+    """Frase de la escalera del árbol con los datos de /modelo (bloque `escalera`); vacía si falta o el modelo no es un árbol de 4 hojas."""
+    e = modelo.get("escalera")
+    if not e or modelo.get("n_hojas") != 4:
+        return ""
+    ks = sorted(e["tasa_toque_por_k"], key=float)
+    mayores = [k for k in ks if float(k) >= min(e["cortes_k"])]
+    tasas = f"en la prueba, {', '.join(pct(e['tasa_toque_por_k'][k], 0) + ' a ' + num(float(k), 1).removesuffix(',0') for k in mayores[:-1])} y " \
+            f"{pct(e['tasa_toque_por_k'][mayores[-1]], 0)} a {num(float(mayores[-1]), 1).removesuffix(',0')}"
+    cortes = " y ".join(_g(c) for c in e["cortes_k"])
+    return ESCALERA_ARBOL.format(cortes=cortes, kmax=_g(float(ks[-1])), tasas=tasas)
+
+
+def _g(x):
+    """Número con coma decimal y sin ceros sobrantes (0,75; 1,25; 2)."""
+    return f"{x:.2f}".rstrip("0").rstrip(".").replace(".", ",")
+
+
+def _tooltip_auc(modelo):
+    """Tooltip del AUC; la aclaración de «dentro de una misma distancia» sale del bloque `escalera` de /modelo y se omite si falta."""
+    e, m = modelo.get("escalera"), modelo.get("metricas_prueba") or {}
+    extra = ""
+    if e and modelo.get("n_hojas") == 4 and m.get("auc") is not None:
+        extra = TOOLTIP_AUC_ESCALERA.format(auc=num(m["auc"], 2), arbol=num(e["auc_por_k"]["arbol"]["media de los 4 k"], 2),
+                                            base=num(e["auc_por_k"]["linea_base"]["media de los 4 k"], 2))
+    return TOOLTIPS["AUC"] + extra
+
+
 def _como_leer_tecnica(res):
     """Línea bajo la tabla con la primera entrada que tenga rango; vacía si ninguna lo tiene."""
     lec = res["lecturas"]
@@ -161,7 +189,7 @@ def _como_leer_tecnica(res):
         if not t or t.get("prob") is None or t.get("fuera_rango") or t.get("ic_lo") is None or not t.get("k"):
             continue
         vol = abs(math.log(1 + n["pct_vs_actual"])) / t["k"]        # 1 volatilidad de 60 días: k = ln(precio/nivel) / vol
-        arbol = ESCALERA_ARBOL if (res.get("modelo") or {}).get("n_hojas") else ""      # la escalera solo describe a un árbol
+        arbol = _escalera(res.get("modelo") or {})
         return COMO_LEER_TECNICA.format(nombre=n["nombre"], p=pct(t["prob"]), precio=usd(n["precio"]), base=pct(t["linea_base"]),
                                         rango=rango(t["ic_lo"], t["ic_hi"]), escalera=arbol,
                                         vol=f" (lo que {lec['ticker']} se mueve típicamente en 60 días: {pct(vol, 1)})")
@@ -179,21 +207,21 @@ def _puntos(difs):
 
 
 def _frase_prueba(ticker, sim):
-    """Qué prometió de más o de menos la simulación en la prueba: promedio de las empresas, en cuántas y, si es de la piloto, la propia."""
+    """Qué prometió de más o de menos la simulación en la prueba: primero el caso propio (si es de la piloto), luego el promedio de las empresas."""
     difs = _dif_simulacion(sim)
     if not difs or min(difs) <= 0:
         return ""
     de = (sim or {}).get("diferencia_por_empresa") or {}
     ic = de.get("diferencia_ic") or {}
-    n_emp = next(iter(ic.values()))["n_empresas"] if ic else 21
-    txt = f"; en la prueba desde 2019 prometió {_puntos(difs)} en promedio de las {n_emp} empresas"
+    n_emp = next(iter(ic.values()))["n_empresas"] if ic else None            # sin diferencia_ic no se afirma cuántas son
+    propia = (de.get("por_empresa") or {}).get(ticker)
+    txt = f"; en la prueba desde 2019, en {ticker} prometió {_puntos([propia[k]['diferencia'] for k in sorted(propia, key=float)])}; " if propia else "; en la prueba desde 2019 "
+    txt += f"en promedio de las {n_emp} empresas" if n_emp else "en promedio de las empresas"
+    txt += f" prometió {_puntos(difs)}"
     if ic:
         pos = [ic[k]["empresas_diferencia_positiva"] for k in sorted(ic, key=float)]
         txt += f", pero no en todas (de más en {', '.join(map(str, pos[:-1]))} y {pos[-1]} de las {n_emp}, según la distancia de la salida)"
-    propia = (de.get("por_empresa") or {}).get(ticker)
-    if propia:
-        txt += f"; en {ticker} prometió {_puntos([propia[k]['diferencia'] for k in sorted(propia, key=float)])}"
-    return txt + ". Léela como una cifra optimista en promedio, no como un error fijo"
+    return txt + ". Léela como optimista en el promedio de las empresas, no como un error fijo"
 
 
 def _como_leer_simulacion(res):
@@ -391,7 +419,7 @@ def _explicacion(modelo, m):
     deciles, dist, hojas = len(modelo["cortes_decil_sigma"]) + 1, len(modelo["k_grid"]), modelo.get("n_hojas")
     lo, hi = m["delta_auc_ic95"]
     orden = ("ordena un poco peor" if hi < 0 else "ordena un poco mejor" if lo > 0 else "ordena igual")
-    simple = (f"El árbol es más simple (solo da {hojas} probabilidades distintas) y {orden}: dentro de una misma distancia da la misma probabilidad a todos los casos"
+    simple = (f"El árbol es más simple (solo da {hojas} probabilidades distintas) y {orden}: dentro de una misma distancia da casi la misma probabilidad a todos los casos"
               if modelo.get("algoritmo") == "arbol" and hojas else f"El modelo elegido {orden}")
     blo, bhi = m["bss_vs_linea_base_ic95"]
     exacto = "no se encontró diferencia" if blo <= 0 <= bhi else ("el modelo es más exacto" if blo > 0 else "la línea base es más exacta")
@@ -412,7 +440,7 @@ def recuadro_desempeno(modelo, ticker):
                    "Se incluye para leer la probabilidad con contexto, errores incluidos.")
         st.info(_explicacion(modelo, m))
         c1, c2, c3, c4 = st.columns(4)
-        c1.metric("AUC del modelo", num(m["auc"], 3), help=TOOLTIPS["AUC"])
+        c1.metric("AUC del modelo", num(m["auc"], 3), help=_tooltip_auc(modelo))
         c1.caption(f"IC95 [{num(m['auc_ic95'][0], 3)}; {num(m['auc_ic95'][1], 3)}]")
         c2.metric("AUC de la línea base", num(m["auc_linea_base"], 3), help=TOOLTIPS["línea base"])
         c3.metric("ΔAUC (modelo − línea base)", num(m["delta_auc"], 3), help=TOOLTIPS["ΔAUC"])
@@ -425,7 +453,6 @@ def recuadro_desempeno(modelo, ticker):
         tramos = [t for t in todos if t.get("p_media") is not None]                 # p_media lo deriva la API de las hojas del árbol
         arriba = sum(1 for t in tramos if t["ic_lo"] > t["p_media"])               # el rango queda por encima de lo que dijo el modelo
         abajo = sum(1 for t in tramos if t["ic_hi"] < t["p_media"])
-        mas = sum(1 for t in tramos if t["tasa_obs"] > t["p_media"])
         coh = len(tramos) - arriba - abajo
         st.markdown("**Diagrama de calibración**", help=TOOLTIPS["calibración"])
         g, t = st.columns([1, 1])
@@ -434,8 +461,7 @@ def recuadro_desempeno(modelo, ticker):
         plt.close(fig)
         t.markdown(f"Cuando el modelo dijo x %, ¿pasó x % de las veces? Cada punto es lo que dijo el modelo (horizontal) frente a lo que pasó de "
                    f"verdad (vertical); la barra es el rango probable de lo que pasó. Si la barra cruza la diagonal, con estos datos no se ve "
-                   f"diferencia. En {coh} de {len(tramos)} grupos no se ve diferencia; en {arriba} pasó más de lo dicho y en {abajo} pasó menos. "
-                   f"En {mas} de {len(tramos)} lo que pasó fue mayor que lo dicho, aunque solo en {arriba} el rango lo respalda.")
+                   f"diferencia. En {coh} de {len(tramos)} grupos no se ve diferencia; en {arriba} pasó más de lo dicho y en {abajo} pasó menos.")
         t.dataframe(pd.DataFrame([{"El modelo dijo (promedio del grupo)": pct(x.get("p_media"), 1),
                                    "Pasó de verdad": pct(x["tasa_obs"]), "Rango probable": rango(x["ic_lo"], x["ic_hi"]),
                                    "Filas de la prueba": f"{x['n']:,}".replace(",", ".")} for x in todos]),

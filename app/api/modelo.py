@@ -37,6 +37,7 @@ def cargar_modelo() -> tuple:
                                f"({sklearn.__version__}); reentrene el modelo o instale esa versión")
         pipe = joblib.load(ruta_mod)
         _agregar_p_media(pipe, meta)
+        meta["escalera"] = _escalera(pipe, meta)
         _cache = (pipe, meta)
         return _cache
 
@@ -70,6 +71,27 @@ def _agregar_p_media(pipe, meta: dict) -> None:
         return                                                       # sin nb07.json no hay con qué comparar; las hojas ya cumplen su tramo
     if len(ref) != len(tramos) or not np.allclose([r["p_media"] for r in ref], p_hojas, atol=TOL_P):
         raise RuntimeError("Las hojas del árbol no coinciden con p_media de data/resultados/nb07.json")
+
+
+def _escalera(pipe, meta: dict) -> dict | None:
+    """Datos de la frase «el árbol es una escalera en k»: umbrales del árbol en k (des-estandarizados con el scaler del pipeline),
+    tasa de toque de la prueba por k y AUC dentro de cada k (árbol y línea base), todo de nb07.json. None si no hay árbol de 4 hojas
+    o si nb07.json no coincide con la rejilla del modelo (la pantalla omite entonces la frase)."""
+    if n_hojas(pipe) != 4:
+        return None
+    try:
+        nb = json.loads((config.ROOT / "data" / "resultados" / "nb07.json").read_text(encoding="utf-8"))
+        tasa = {k: v["tasa_toque"] for k, v in nb["prueba"]["arbol"]["por_k"].items()}
+        auc = {"arbol": nb["auc_dentro_de_k"]["Árbol"], "linea_base": nb["auc_dentro_de_k"]["Línea base decil × k"]}
+    except (OSError, KeyError, ValueError, TypeError):
+        return None
+    if sorted(float(k) for k in tasa) != sorted(float(k) for k in meta["k_grid"]):
+        return None
+    escala, arbol = pipe.steps[0][1], pipe.steps[-1][1].tree_
+    i = list(cm.VARIABLES).index("k")
+    umbrales = arbol.threshold[(arbol.feature == i) & (arbol.children_left != -1)]
+    return {"cortes_k": sorted(float(u * escala.scale_[i] + escala.mean_[i]) for u in umbrales),
+            "tasa_toque_por_k": tasa, "auc_por_k": auc}
 
 
 def k_rejilla(k: float, meta: dict) -> float:
