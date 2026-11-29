@@ -32,7 +32,7 @@ header-includes:
   - \renewcommand{\floatpagefraction}{0.8}
 ---
 
-**Repositorio:** <https://github.com/louis97/asistente-financiero> · **Rama de entrega:** `entrega-2` · **Video:** VIDEO_PENDIENTE · **Dashboard:** <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/> · **API:** <https://asistente-api-srpx.onrender.com/estado> · **Trabajo individual autorizado por el profesor.**
+**Repositorio:** <https://github.com/louis97/asistente-financiero> · **Rama de entrega:** `entrega-2` · **Video:** <https://youtu.be/Iq7q1Tdo3gA> · **Dashboard:** <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/> · **API:** <https://asistente-api-srpx.onrender.com/estado> · **Trabajo individual autorizado por el profesor.**
 
 *Convención. Las referencias del tipo "nb04 §2.7" remiten al notebook 04, sección 2.7, del repositorio.*
 

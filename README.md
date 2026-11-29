@@ -71,7 +71,7 @@ Resumen corto y honesto. Las conclusiones completas del punto 13 están en [`doc
 | 14. Autoevaluación y evaluación grupal | Formulario externo que envía el curso el día posterior a la entrega; no está en el repositorio |
 | Reporte PDF (≤ 12 páginas) | [`reporte.pdf`](entregables/entrega_2/reporte.pdf), con su fuente [`reporte.md`](entregables/entrega_2/reporte.md). Entrega 1: [`reporte.pdf`](entregables/entrega_1/reporte.pdf) |
 | Diapositivas | [`presentacion.pptx`](entregables/entrega_2/presentacion.pptx). Entrega 1: [`presentacion.pptx`](entregables/entrega_1/presentacion.pptx) |
-| Video (≤ 12 min) | Entrega 2: pendiente, se agrega al final. Entrega 1 (e1): <https://youtu.be/NGZdh3TD46E> |
+| Video (≤ 12 min) | Entrega 2: <https://youtu.be/Iq7q1Tdo3gA>. Entrega 1 (e1): <https://youtu.be/NGZdh3TD46E> |
 | Uso de IA | [`USO_IA.md`](USO_IA.md) |
 | Glosario | [`docs/entrega_1/glosario.md`](docs/entrega_1/glosario.md) |
 
