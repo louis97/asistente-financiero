@@ -61,7 +61,6 @@ TOOLTIPS = {
     "AUC": "Qué tan bien el modelo ordena los casos que sí tocaron el nivel por delante de los que no: 0,5 es azar y 1 es separación perfecta.",
     "ΔAUC": "AUC del modelo menos AUC de la línea base: si es positivo, el modelo ordena mejor que la línea base.",
     "Brier": "Error cuadrático medio de las probabilidades frente a lo que pasó: va de 0 a 1 y menos es mejor.",
-    "calibración": "Compara lo que el modelo dijo con lo que pasó: si dice 20 % y calibra bien, toca el nivel unas 2 de cada 10 veces.",
     "rango probable": "Intervalo de confianza del 95 % de la frecuencia con que pasó lo que el modelo anticipaba en ese grupo de la prueba (2019 en adelante, "
                       "21 empresas); los días se solapan, así que es más ancho de lo que sugiere el número de filas.",
     "línea base": GLOSARIO_BOLSILLO["línea base (lectura técnica)"],
