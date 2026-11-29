@@ -8,7 +8,7 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 | 1 | 2026-10-17 (entrevista y formulario de diagnóstico) | entrevista y formulario | hecha | `docs/entrega_1/evidencia_diagnostico.md` |
 | 2 | 2026-10-18 | asíncrona, pantalla de ejemplo (primera versión) | hecha | `docs/entrega_1/validacion_stakeholder.md` |
 | 3 | 2026-11-26 (sesión 2) | asíncrona y virtual | hecha | `docs/entrega_2/12_sesiones/respuestas_sesion2.md` |
-| 4 | por confirmar (sesión 3; la fecha del 25 o 26 nov no se cumplió) | por confirmar | por realizar | `docs/entrega_2/12_sesiones/respuestas_sesion3.md` |
+| 4 | 2026-11-29 (sesión 3) | uso de la herramienta publicada, con reloj; hoja respondida por escrito | hecha | `docs/entrega_2/12_sesiones/respuestas_sesion3.md` |
 
 ## Interacción 1 (entrevista y formulario de diagnóstico)
 - **Fecha y modalidad:** 2026-10-17. Entrevista y formulario.
@@ -43,14 +43,17 @@ Stakeholder: el colega inversor (participante 1). Segundo usuario: el autor (par
 - **Cambios aplazados o rechazados y su razón:** A1 b, c, d y A2 a, c, d no se adoptan como objetivos (menos de dos votos; las dos de un voto quedan como opciones). Sin cambio en las metas de los KPI (ver la nota bajo la tabla). Limitaciones: dos personas, una es el autor; las respuestas son declaradas, no medidas; la modalidad asíncrona impidió aclarar C1 en el momento.
 
 ## Interacción 4 (sesión 3)
-Estado: por realizar; se hará con el dashboard publicado (`docs/entrega_2/12_sesiones/hoja_sesion3.md`). Al terminar, llenar `docs/entrega_2/12_sesiones/respuestas_sesion3.md` y esta sección. No hay respuestas ni acuerdos todavía.
-- **Fecha y modalidad:** (por llenar: fecha real y modalidad)
-- **Temas tratados** (problemática / producto / enfoque / resultados): (por llenar: sí o no se trató cada uno)
-- **Participantes:** participante 1 / participante 2 (anónimos).
-- **Qué se mostró o preguntó:** (por llenar; la hoja cubre uso con reloj, ítems 6.1 a 6.7, B8 y B9, C1 a C5 y D)
-- **Acuerdos** (problema, producto, enfoque, resultados):
-- **Cambios aplicados** (archivo y sección):
-- **Cambios aplazados o rechazados y su razón:**
+- **Fecha y modalidad:** 2026-11-29. Cada participante usó la herramienta publicada con reloj (2 o 3 acciones de la lista del dashboard) y respondió por escrito la hoja de la sesión 3 (`docs/entrega_2/12_sesiones/hoja_sesion3.md`). Las respuestas anónimas están en `docs/entrega_2/12_sesiones/respuestas_sesion3.md`.
+- **Temas tratados** (problemática / producto / enfoque / resultados): problemática: sí (A5, órdenes frente a decisiones anotadas). Producto: sí (uso con reloj, ítems 6.1 a 6.7, B8, B9, C3 y D). Enfoque: no consta. Resultados: sí (C1 y C2, lectura de las probabilidades de entrada y de salida).
+- **Participantes:** participante 1 / participante 2 (anónimos). El participante 1 usó la herramienta por primera vez y pidió ayuda una vez; el participante 2 es el autor, que la construyó.
+- **Qué se mostró o preguntó:** el dashboard publicado, sin guion de uso salvo los dos pasos de la hoja (elegir ticker y Calcular; alias, código y Calcular otra vez). La hoja cubre uso con reloj (A), decisión anotada (A4, A5), ítems 6.1 a 6.7, B8 y B9, C1 a C5 y D.
+- **Acuerdos** (problema, producto, enfoque, resultados): ninguna decisión conjunta; lo que salió son señales de uso (cifras en «Mediciones de los KPI»).
+  - **Uso:** los dos lograron cada acción (el participante 1 con ayuda en KO: no encontró el panel de riesgo, debajo del gráfico). Para anotar la decisión, el participante 1 no sabía que había que pulsar Calcular otra vez tras iniciar sesión.
+  - **Probabilidades (C1):** los dos eligieron «informa, pero no cambia lo que haría». El ítem 6.4 (confiar en la probabilidad de entrada para decidir el momento de compra) quedó en 2 y 1; es coherente con que el modelo no supera la línea base (`docs/entrega_2/10_modelos.md`, prueba del ganador, y `13_conclusiones.md` §5). El participante 2 dice que la herramienta le sirve más para no saltarse la revisión del P/E que para el momento de compra (D).
+  - **Uso futuro:** B8 «a veces» (participante 1; B9 sin respuesta) y «cada vez que analizo una acción» con B9 5 (participante 2). C5: con reservas y sí.
+  - **Curva de aprendizaje (participante 1):** al principio no distinguió la línea base del rango; la línea «Cómo leer» le ayudó (D).
+- **Cambios aplicados** (archivo y sección): `docs/entrega_2/12_sesiones/respuestas_sesion3.md` (respuestas) y esta bitácora (tabla de KPI, con la medición); `docs/entrega_2/13_conclusiones.md` (resultado de la sesión).
+- **Cambios aplazados o rechazados y su razón:** no se implementan en la entrega, quedan como oportunidades: alertas (C3, participante 2); explicación en pantalla más visual y con menos texto, sin perder detalle (C3, participante 1); plazo de salida elegible (C2, participante 1). Razón: se pidieron el último día y cada una cambia el producto, no un texto. Limitaciones: dos personas, una es el autor y además construyó la herramienta; n = 2, señales no estadísticas; el tiempo es de una sola sesión y las acciones no se repartieron entre participantes.
 
 ## Definición de la problemática (acuerdo sobre la organización)
 El profesor autorizó el trabajo individual el 2026-10-14 (README).
@@ -61,23 +64,23 @@ KPI 2 (páginas o ventanas por acción): rango previo 2–15 (colega: 10–15; a
 ## Mediciones de los KPI
 | KPI | Línea base (sesión 2, 2 participantes) | Medición con el dashboard (sesión 3) | Meta | Lectura (asociación, no causa) |
 |---|---|---|---|---|
-| 1. Tiempo por activo (mediana de 2 a 3 acciones por participante) | Participante 1: 150 min por acción (2–3 h para 1 acción). Participante 2: 48 min por acción (más de 3 h, tomado como 4 h, para 4–6 acciones, tomado como 5). No se solapan: se reportan ambos. | | menos de 5 min | |
-| 2. Páginas o ventanas por activo (máximo) | 3–5 páginas o ventanas por acción (los dos coinciden, B2) | | 1 | |
+| 1. Tiempo por activo (mediana de 2 a 3 acciones por participante) | Participante 1: 150 min por acción (2–3 h para 1 acción). Participante 2: 48 min por acción (más de 3 h, tomado como 4 h, para 4–6 acciones, tomado como 5). No se solapan: se reportan ambos. | | menos de 5 min | Medianas por participante: participante 1 4 min (8, 4, 3), participante 2 1 min (2, 1, 1). Los dos quedan bajo la meta. Asociación: la medición es con reloj y la línea base es declarada; el participante 2 conoce la herramienta, así que su cifra es un piso para un usuario nuevo. |
+| 2. Páginas o ventanas por activo (máximo) | 3–5 páginas o ventanas por acción (los dos coinciden, B2) | | 1 | Máximo por participante: 2 y 2 (rango 1–2 en ambos). No se cumple la meta de 1 en ninguno, aunque baja de 3–5 a 1–2. Asociación, no causa: línea base declarada y medición contada en la sesión. |
 | 3. Latencia (días; `data/produccion/latencia.csv`) | 3–7 días (los dos coinciden, B3) | | 1 día o menos | |
-| 4. Decisiones documentadas (registradas / órdenes puestas) | Participante 1: 10 de 10 (100 %), en hoja de cálculo. Participante 2: 0 de 10 (0 %), en ningún lado. No se solapan: se reportan ambos. | | 100 % | |
-| 5. Puntaje medio de los ítems 6.1 a 6.7 (línea base: sobre la pantalla de ejemplo; medición: tras usar el dashboard) y proporción que lo usaría | Rango conjunto por ítem (participante 1 / participante 2): 6.1 3–5, 6.2 4–5, 6.3 3–5, 6.4 3–5, 6.5 3, 6.6 3–4, 6.7 4–5. Puntaje medio: 3,43 (participante 1) y 4,43 (participante 2). | | 4 o más en cada ítem | |
+| 4. Decisiones documentadas (registradas / órdenes puestas) | Participante 1: 10 de 10 (100 %), en hoja de cálculo. Participante 2: 0 de 10 (0 %), en ningún lado. No se solapan: se reportan ambos. | | 100 % | Participante 1: 0 de 2 órdenes de la semana anotadas (A5; las puso antes de la sesión) y anotó con ayuda la decisión de A4. Participante 2: 1 de 1 (100 %). La meta se cumple en uno de los dos; la herramienta es de uso reciente, así que el 0 de 2 no mide uso posterior. |
+| 5. Puntaje medio de los ítems 6.1 a 6.7 (línea base: sobre la pantalla de ejemplo; medición: tras usar el dashboard) y proporción que lo usaría | Rango conjunto por ítem (participante 1 / participante 2): 6.1 3–5, 6.2 4–5, 6.3 3–5, 6.4 3–5, 6.5 3, 6.6 3–4, 6.7 4–5. Puntaje medio: 3,43 (participante 1) y 4,43 (participante 2). | | 4 o más en cada ítem | Puntaje medio: participante 1 3,57 (25/7; línea base 3,43), participante 2 4,14 (29/7; línea base 4,43). Ítems de 4 o más: participante 1 3 de 7 (6.1, 6.5, 6.7), participante 2 6 de 7 (todos salvo 6.4 = 1). El 6.4 es bajo en ambos y es coherente con que el modelo no supera la línea base (`docs/entrega_2/10_modelos.md`, prueba del ganador, y `13_conclusiones.md` §5). Lo usaría: 1 de 2 (participante 2: B8 a y B9 5; participante 1: B8 c y B9 sin respuesta). La meta no se cumple en ambos. Asociación, no causa; el participante 2 es el autor. |
 
 Notas de la línea base (sesión 2):
 - KPI 2: el rango previo de la entrevista (2–15) queda reemplazado por el de la sesión 2 (3–5), que viene de la pregunta B2 y de los dos participantes.
 - KPI 4: la línea base de la entrega 1 (0 %) venía de "no hay un lugar donde anotar"; la pregunta B4a muestra que el participante 1 sí anota todo (en una hoja de cálculo) y el participante 2 nada. B4a pregunta por el motivo y el KPI 4 pide fecha, nivel, lectura y nota; desde el 2026-11-28 la nota es obligatoria al guardar (ver «Auditoría estadística»), así que ambos piden lo mismo, la meta de 100 % se mantiene y se mide con el registro del dashboard.
-- KPI 5: la meta (4 o más en cada ítem) no se cumple en la línea base en los ítems 6.1, 6.3, 6.4 y 6.5 del participante 1 y en 6.5 y 6.6 del participante 2; es lo esperado antes de usar el dashboard y la sesión 3 repite los mismos ítems; los ítems 6.2 y 6.5 de la hoja de la sesión 3 se restauraron (2026-11-28) con la redacción de la sesión 2, para que las dos mediciones sean comparables.
+- KPI 5: la meta (4 o más en cada ítem) no se cumple en la línea base en los ítems 6.1, 6.3, 6.4 y 6.5 del participante 1 y en 6.5 y 6.6 del participante 2; es lo esperado antes de usar el dashboard, y la sesión 3 repitió los mismos ítems; los ítems 6.2 y 6.5 de la hoja de la sesión 3 se restauraron (2026-11-28) con la redacción de la sesión 2, para que las dos mediciones sean comparables.
 - KPI 1: la línea base por acción (48 y 150 min) es de la sesión 2 y reemplaza el supuesto de la entrega 1 de que un ciclo cubre una acción (2 a 3 horas); la meta (menos de 5 minutos) no cambia. Los 48 min son un piso, no un rango: «más de 3 h» no tiene tope y con 3 a 5 h supuestas y 4 a 6 acciones salen de 30 a 75 min por acción. Las cifras de la línea base son respuestas por rangos de dos personas: señales, no estadísticas.
 
-Nota: la parte del KPI 5 "proporción que lo usaría" no tiene línea base (solo se pregunta en la sesión 3). Definición fijada antes de la sesión 3: lo usaría quien marque B8 a) o b), o B9 de 4 o 5.
+Nota: la parte del KPI 5 "proporción que lo usaría" no tiene línea base (solo se preguntó en la sesión 3). Definición fijada antes de la sesión 3: lo usaría quien marque B8 a) o b), o B9 de 4 o 5.
 
 Nota (KPI 3): se mide con `data/produccion/latencia.csv` (fecha de recálculo de la tarea diaria menos fecha del reporte). Hoy tiene 0 filas; no hay medición hasta que salga un reporte nuevo. L sale automática de la tarea diaria, mientras la línea base es un tiempo declarado: se lee como referencia, no como mejora medida.
 
-Limitaciones: dos personas, una es el autor, los rangos son declarados, no medidos.
+Limitaciones: dos personas, una es el autor, los rangos de la línea base son declarados y la sesión 3 se midió con reloj; n = 2, señales no estadísticas.
 
 ## Decisión de datos del producto (2026-11-27)
 - **Decisión:** la tarea diaria también refresca los precios semanales sin ajuste por dividendos y los splits, para que los múltiplos y los percentiles (historia, industria y P/E normalizado) queden al día. La lista de archivos que refresca está en `docs/entrega_2/11_producto.md`, sección 6.
