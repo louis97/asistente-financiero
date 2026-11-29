@@ -42,4 +42,6 @@ Fuentes: [07_conclusiones.md](../entrega_1/07_conclusiones.md).
 
 **No, como señal de probabilidad.** El árbol ordena peor que una regla simple por volatilidad. En la prueba (2019 a 2026) su AUC (0,5 es azar y 1 es perfecto) es 0,7529 frente a 0,7712 de la regla: ΔAUC (la resta entre ambos) −0,0183, IC95 (rango probable con 95 % de confianza) [−0,0261; −0,0120]. Decisión: "no accionable". Casi todo lo explica la distancia `k` al nivel: dentro de cada `k` el AUC es 0,50. El detalle está en [10_modelos.md](10_modelos.md) y `nb07.json`.
 
+*Nota del 2026-11-28 (cierra la promesa de la entrega 1):* los 7 indicadores técnicos tampoco aportan con modelos no lineales. Sumarlos baja el BSS medio de validación del árbol de 0,1674 a 0,1575 y el del SVM RBF de 0,1668 a 0,1640, y el límite inferior del IC95 de la diferencia queda bajo 0 en ambos (la regla pedía al menos 0,005) ([10_modelos.md](10_modelos.md), `nb07.json`, `sensibilidad_indicadores`).
+
 **Lo que el producto aporta igual:** seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones en una pantalla. Medir ese valor es el trabajo de la sesión 3.

@@ -163,6 +163,7 @@ Ninguna técnica queda suelta: toda técnica listada responde a una pregunta de 
 **Modelo técnico (entrega 2; el algoritmo se elige con la regla de abajo):**
 - **ROC-AUC:** probabilidad de que el modelo ordene correctamente un par (día que sí tocó, día que no tocó).
 - **[Brier](glosario.md):** error cuadrático medio entre la probabilidad predicha y la realidad.
+- **Por qué BSS para elegir y ΔAUC para decidir.** Se elige por BSS porque la pantalla muestra una probabilidad y lo que importa es que sea exacta: el Brier castiga tanto ordenar mal como dar cifras infladas o encogidas. La decisión de negocio usa ΔAUC porque la pregunta es otra: si el modelo ordena los casos mejor que la regla simple de la línea base; el BSS frente a la línea base se reporta como apoyo.
 - **[Diagrama de calibración](glosario.md):** curva que compara la probabilidad predicha con la frecuencia observada por tramos. "De las veces que el modelo dijo 60 %, ¿cuántas sí tocaron?".
 - **Comparación con la tasa de toque por decil de σ252** (línea base por decil de σ): regla ΔAUC = AUC(modelo) − AUC(línea base). **Dos decisiones:** H1 es de superioridad (ΔAUC > 0) y se rechaza H0 (ΔAUC = 0) solo si el límite inferior del IC95 por bootstrap por bloques supera 0; el modelo es **accionable** si el límite inferior del IC supera 0,03. Métricas por subperíodo (2009–2012, 2013–2019, 2020–2021, 2022+).
 

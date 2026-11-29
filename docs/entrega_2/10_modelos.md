@@ -21,7 +21,7 @@ Un solo árbol sirve a las 21 empresas porque k ya está medida en volatilidades
 ## Métricas (las del enfoque analítico)
 
 - **AUC:** qué tan bien ordena los casos que tocan el nivel por encima de los que no.
-- **Brier:** error cuadrático de la probabilidad. **BSS** = 1 − Brier(modelo) ÷ Brier(tasa constante). 0 es igual a la referencia constante.
+- **Brier:** error cuadrático de la probabilidad. **BSS** = 1 − Brier(modelo) ÷ Brier(tasa constante). 0 es igual a la referencia constante. Por qué se elige por BSS y se decide por ΔAUC: [enfoque analítico §4.4](../entrega_1/04_enfoque_analitico.md).
 - **Calibración (ECE, en puntos porcentuales):** si "30 %" toca cerca de 30 de cada 100 veces.
 - **ΔAUC frente a la línea base por decil de σ252 y k:** diferencia de AUC, positiva si el modelo ordena mejor; la decisión de negocio (umbral 0,03), una sola vez, en la prueba.
 
@@ -74,12 +74,13 @@ El ganador se reentrena con 2010 a 2018 y se mide una sola vez. Los tres primero
 
 - El árbol se explica solo con `k` (importancia 0,978) y σ252 (0,022). `abs_r` y σ20/σ252 valen 0 (`cualitativo.importancia_arbol`).
 - El retorno con signo no ayuda: ΔBSS 0,0000 en el árbol y −0,000002 en el SVM lineal (`sensibilidad_signo`). No se registra como mejora.
+- Los 7 indicadores técnicos de la entrega 1 no aportan con modelos no lineales (validación, IC por bloques): sumarlos baja el BSS medio del árbol de 0,1674 a 0,1575 (ΔBSS −0,0099, IC95 −0,0211 a +0,0004) y el del SVM RBF de 0,1668 a 0,1640 (−0,0027, −0,0090 a +0,0064); ninguno de los 7 tiene límite inferior sobre 0 al quitarlo (`sensibilidad_indicadores`). Se confirma el descarte.
 - Por año, el BSS del árbol frente a la línea base es negativo en 2020 (−0,0209), 2021 (−0,0159) y 2023 (−0,0052) (`errores.por_anio`). Por acción, pierde más en WMT (−0,0222), PEP (−0,0186) y SYY (−0,0108) y mejora en 8 de 21 (`errores.por_ticker`).
 - El SVM lineal pesa casi solo `k` (coeficiente −1,118; los demás, del orden de 10⁻⁵; `cualitativo.coef_lineal`). No se calcula el ICE del RBF porque no es el ganador global (notebook 07, §9).
 
 ## Oportunidades de mejora
 
-1. Más variables: el modelo solo usa magnitud y `k`; faltan variables de contexto de mercado.
+1. Más variables: el modelo solo usa magnitud y `k`; los 7 indicadores técnicos no aportan (ver arriba); faltan variables de contexto de mercado.
 2. `k` continuo en lugar de 4 valores.
 3. Entrenar con todas las filas (hoy una de cada cinco) y una sensibilidad sin solapamiento.
 4. Selección con más de 4 años de validación: 14 de 25 combinaciones quedan empatadas.

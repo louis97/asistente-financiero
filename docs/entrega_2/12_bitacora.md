@@ -110,9 +110,14 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
   - **Notebooks:** nb08 con la diferencia dijo − pasó por empresa (la simulación sobreestimó en 17, 17 y 15 de 21 empresas según la distancia, no en WMT, donde dijo 71, 40 y 19 % y pasó 85, 52 y 31 %); lecturas de nb03 §4.6 y nb04 §3.6 alineadas con su salida.
   - **2000 réplicas** en la API (antes 500), igual que la evaluación de nb08: cuesta cerca de 0,5 ms más por petición y el rango de la «precisión del cálculo» se estrecha; las cifras de simulación del dashboard cambiaron un poco.
   - **Documentos:** README y `07_conclusiones.md` (C1 a C3 y tabla 7.2): P3 es «no se encontró evidencia de que el quintil barato rinda más que el caro, medido sobre el XLP»; P2 dice «cada grupo frente a su punto de partida»; P1 dice «no se pudo mostrar». KPI 2 se define y se mide en páginas o ventanas. Glosario: percentil con el valor de `t` incluido, quintil por fecha y caída máxima con dividendos reinvertidos.
-- **Pendiente declarado:** la prueba no lineal de los indicadores técnicos que la entrega 1 anunció para la entrega 2 no se hizo; queda para una tarea aparte.
+- **Pendiente declarado:** la prueba no lineal de los indicadores técnicos que la entrega 1 anunció para la entrega 2 no se hizo; se hizo después (ver «Prueba no lineal de los 7 indicadores»).
 
 ## Entrega 1 congelada: inconsistencias conocidas (2026-11-28)
 - **Decisión:** `entregables/entrega_1/` (reporte, PDF y presentación) y `scripts/mockup.py` se entregaron el 18 de octubre y no se editan. La versión corregida de sus conclusiones vive en `docs/entrega_1/07_conclusiones.md`.
 - **Lo que queda distinto en lo congelado:** `reporte.md:63` y `:116` y la diapositiva 7 dicen que el quintil barato «no gana al XLP» o «le gana al sector» (P3 prueba barato − caro, medido sobre el XLP, y su decisión es «no se rechaza H0»); `reporte.md:116` dice que las caídas fuertes «no son más frecuentes» (P1: no se rechaza H0, no se pudo mostrar). El `mockup.py` conserva los rótulos anteriores del panel de riesgo y de la lectura técnica.
 - **Causa:** son frases de resumen más fuertes que su prueba; la cifra y la decisión de cada prueba son las mismas en ambos lugares.
+
+## Prueba no lineal de los 7 indicadores (2026-11-28)
+- **Decisión:** probar en nb07 §4, solo en validación y sin cambiar el modelo, si los 7 indicadores de P4 aportan con un árbol y un SVM RBF (base frente a base + 7, y quitar uno), como prometió la entrega 1. Las funciones de los indicadores pasaron a `comunes.py` y nb04 las importa. Además, `04_enfoque_analitico.md` §4.4 explica por qué se elige por BSS y se decide por ΔAUC.
+- **Causa:** la promesa de la entrega 1 (`07_conclusiones.md`) no se había cumplido y P4 solo medía aporte lineal.
+- **Efecto:** ningún indicador aporta. ΔBSS −0,0099 en el árbol (IC95 −0,0211 a +0,0004) y −0,0027 en el SVM RBF (−0,0090 a +0,0064); al quitar cada uno, ningún límite inferior supera 0 (`sensibilidad_indicadores` en `nb07.json`). Se confirma el descarte; el modelo guardado no cambió.
