@@ -47,7 +47,7 @@ Resumen corto y honesto. Las conclusiones completas del punto 13 están en [`doc
 - Con las 21 empresas juntas no se pudo mostrar que las caídas semanales fuertes sean más frecuentes que las de una normal medida igual (P1: no se rechaza H0).
 - Las acciones baratas suben su P/E normalizado más que las caras a 3 años, con señal de trampa de valor como asociación (P2).
 - No se encontró evidencia de que el quintil barato rinda más que el caro, medido sobre el XLP, a 3 años (P3: no se rechaza H0).
-- Ningún indicador técnico mejora, de forma lineal, el AUC del modelo de magnitud (P4).
+- Ningún indicador técnico mejora el modelo de magnitud: ni de forma lineal (P4) ni con árbol o SVM RBF (los 7 juntos y uno a uno; [nb07 §4](notebooks/07_modelos.ipynb), `nb07.json` → `sensibilidad_indicadores`).
 - El XLP agrega poder explicativo semanal al SPY (P5).
 - La turbulencia se agrupa, pero su magnitud es incierta (P6).
 
