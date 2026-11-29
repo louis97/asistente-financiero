@@ -304,6 +304,46 @@ def tasa_caidas_fuertes(r, k=UMBRAL_Z_P1, ventana=VENT_VOL_SEM):
     z = (r / r.rolling(ventana, min_periods=ventana).std(ddof=1).shift(1)).dropna()
     return float((z < -k).mean()) if len(z) else float("nan")
 
+# --- Indicadores técnicos (de nb04 §4.1; los usan nb04 y nb07 §4). Todos miran solo hacia atrás (datos <= t) ---
+INDICADORES_7 = ("rsi14", "dist_sma20", "dist_sma50", "dist_sma200", "vol_rel20", "donchian20", "mom_12_1")
+
+def rsi(close, n=14):
+    # RSI = fuerza relativa entre ganancias y pérdidas de las últimas n sesiones (0–100).
+    # Si está > 70 el precio subió fuerte y suele enfriarse; < 30, al revés. Es "momentum invertido".
+    delta = close.diff()
+    g = delta.clip(lower=0).ewm(alpha=1/n, adjust=False, min_periods=n).mean()
+    p = (-delta.clip(upper=0)).ewm(alpha=1/n, adjust=False, min_periods=n).mean()
+    total = g + p
+    return 100 * g / total.where(total > 0)
+
+def dist_media(close, n, tipo="sma"):
+    # Distancia relativa del precio a su media de las últimas n sesiones (close/media - 1).
+    # Captura cuánto se alejó el precio de su "tendencia reciente".
+    if tipo == "sma":
+        media = close.rolling(n, min_periods=n).mean()
+    else:
+        media = close.ewm(span=n, adjust=False, min_periods=n).mean()
+    return close / media - 1
+
+def volumen_relativo(volume, n=20):
+    # Volumen de hoy frente al volumen medio de las últimas n sesiones.
+    # Un valor > 1 señala interés inusual; 0 lo tratamos como sin dato (T2), no "cero negociación".
+    v = volume.where(volume > 0)
+    return v / v.rolling(n, min_periods=n).mean()
+
+def posicion_donchian(close, n=20):
+    # Dónde está el precio dentro del canal [mínimo, máximo] de las últimas n sesiones (0 a 1).
+    # Cerca de 1 el precio está en máximos recientes; cerca de 0, en mínimos.
+    alto = close.rolling(n, min_periods=n).max()
+    bajo = close.rolling(n, min_periods=n).min()
+    rango = (alto - bajo).where(alto > bajo)
+    return (close - bajo) / rango
+
+def momentum_12_1(close, periodos_anio=252, salto=21):
+    # "Retorno de los últimos 12 meses saltando el último mes" (Jegadeesh 1990):
+    # evita el efecto de reversión de corto plazo. Diario: periodos_anio=252, salto=21.
+    return close.shift(salto) / close.shift(periodos_anio) - 1
+
 # --- Descarga de precios (de nb01 §1) ---
 COLUMNAS_PX = ["fecha", "ticker", "close", "volume"]
 

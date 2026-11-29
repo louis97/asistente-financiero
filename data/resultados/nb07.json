@@ -1020,6 +1020,287 @@
   "decision_arbol": "no se registra",
   "decision_lineal": "no se registra"
  },
+ "sensibilidad_indicadores": {
+  "regla": "aporta si el límite inferior del IC de ΔBSS es >= 0.005 (negocio) y > 0 (estadística); el modelo no cambia",
+  "indicadores": [
+   "rsi14",
+   "dist_sma20",
+   "dist_sma50",
+   "dist_sma200",
+   "vol_rel20",
+   "donchian20",
+   "mom_12_1"
+  ],
+  "filas_descartadas_por_indicador_vacio": {
+   "entrenamiento": 0,
+   "validacion": 0
+  },
+  "filas_validacion": 79464,
+  "filas_entrenamiento": 20160,
+  "global": {
+   "arbol": {
+    "hiperparametros_base": {
+     "max_depth": 2,
+     "min_samples_leaf": 2000
+    },
+    "hiperparametros_con_7": {
+     "max_depth": 2,
+     "min_samples_leaf": 2000
+    },
+    "bss_medio_base": 0.16739558052362022,
+    "bss_medio_con_7": 0.15751650544034726,
+    "auc_base": 0.77147618552624,
+    "auc_con_7": 0.7668898612896358,
+    "delta_bss": -0.00987907508327423,
+    "delta_bss_ic95": [
+     -0.02106874330683908,
+     0.0004208857509349347
+    ],
+    "delta_auc": -0.004586324236604211,
+    "delta_auc_ic95": [
+     -0.010631057504401308,
+     0.0018948879497706211
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "rbf": {
+    "hiperparametros_base": {
+     "C": 0.1,
+     "gamma": 0.01
+    },
+    "hiperparametros_con_7": {
+     "C": 0.1,
+     "gamma": 0.01
+    },
+    "bss_medio_base": 0.1667530859656181,
+    "bss_medio_con_7": 0.16402984633024714,
+    "auc_base": 0.7770244453252015,
+    "auc_con_7": 0.7774064841577352,
+    "delta_bss": -0.0027232396353681345,
+    "delta_bss_ic95": [
+     -0.008961682058579314,
+     0.006440912712287216
+    ],
+    "delta_auc": 0.0003820388325336266,
+    "delta_auc_ic95": [
+     -0.017233566546388728,
+     0.017220772581727117
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   }
+  },
+  "sensibilidad_bloque": {
+   "arbol|20": {
+    "delta_bss": -0.00987907508327423,
+    "ic95": [
+     -0.017783441114498935,
+     -0.002065269328321309
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "arbol|60": {
+    "delta_bss": -0.00987907508327423,
+    "ic95": [
+     -0.02106874330683908,
+     0.0004208857509349347
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "arbol|120": {
+    "delta_bss": -0.00987907508327423,
+    "ic95": [
+     -0.01988336591226441,
+     0.006758210170483103
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "rbf|20": {
+    "delta_bss": -0.0027232396353681345,
+    "ic95": [
+     -0.007425260971889403,
+     0.0030741288599478904
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "rbf|60": {
+    "delta_bss": -0.0027232396353681345,
+    "ic95": [
+     -0.008961682058579314,
+     0.006440912712287216
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   },
+   "rbf|120": {
+    "delta_bss": -0.0027232396353681345,
+    "ic95": [
+     -0.008501486164008762,
+     0.003179939957205849
+    ],
+    "decision_estadistica": "no se rechaza H0",
+    "decision_negocio": "no aporta"
+   }
+  },
+  "filas_por_fecha": [
+   84,
+   84
+  ],
+  "impacto_por_indicador": {
+   "arbol": [
+    {
+     "indicador": "rsi14",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma20",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma50",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma200",
+     "bss_medio_sin_indicador": 0.16141233051682355,
+     "delta_bss": -0.003895825076484099,
+     "ic_lo": -0.012564775292539495,
+     "ic_hi": 0.0022560967412776018,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "vol_rel20",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "donchian20",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "mom_12_1",
+     "bss_medio_sin_indicador": 0.15751650544034726,
+     "delta_bss": 0.0,
+     "ic_lo": 0.0,
+     "ic_hi": 0.0,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    }
+   ],
+   "rbf": [
+    {
+     "indicador": "rsi14",
+     "bss_medio_sin_indicador": 0.16447444396414193,
+     "delta_bss": -0.00044459763389247917,
+     "ic_lo": -0.0009665493025880727,
+     "ic_hi": 0.000602477086650636,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma20",
+     "bss_medio_sin_indicador": 0.16445849203822274,
+     "delta_bss": -0.0004286457079751506,
+     "ic_lo": -0.001287644481267053,
+     "ic_hi": 0.0008520714528756064,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma50",
+     "bss_medio_sin_indicador": 0.16490428459245215,
+     "delta_bss": -0.0008744382621991937,
+     "ic_lo": -0.0021405123722498527,
+     "ic_hi": 0.0010411458317049372,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "dist_sma200",
+     "bss_medio_sin_indicador": 0.16472906954845984,
+     "delta_bss": -0.000699223218208968,
+     "ic_lo": -0.0029301103192068503,
+     "ic_hi": 0.003011730007694286,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "vol_rel20",
+     "bss_medio_sin_indicador": 0.16469668343698932,
+     "delta_bss": -0.0006668371067388759,
+     "ic_lo": -0.001794114240350022,
+     "ic_hi": 0.0012118125032557312,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "donchian20",
+     "bss_medio_sin_indicador": 0.16434883396164388,
+     "delta_bss": -0.0003189876313951017,
+     "ic_lo": -0.0006844852095133827,
+     "ic_hi": 0.00048362657372530985,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    },
+    {
+     "indicador": "mom_12_1",
+     "bss_medio_sin_indicador": 0.1647282801731986,
+     "delta_bss": -0.0006984338429456445,
+     "ic_lo": -0.002582070751795656,
+     "ic_hi": 0.003170819279622791,
+     "decision_estadistica": "no se rechaza H0",
+     "decision_negocio": "no aporta"
+    }
+   ]
+  },
+  "nivel_bonferroni": 0.9928571428571429,
+  "reps_bonferroni": 5000,
+  "importancias_arbol_con_7": {
+   "abs_r": 0.0,
+   "sigma20_sigma252": 0.0,
+   "sigma252": 0.0,
+   "k": 0.9617,
+   "rsi14": 0.0,
+   "dist_sma20": 0.0,
+   "dist_sma50": 0.0,
+   "dist_sma200": 0.0383,
+   "vol_rel20": 0.0,
+   "donchian20": 0.0,
+   "mom_12_1": 0.0
+  },
+  "aportan": [],
+  "decision": "se confirma el descarte (ahora también no lineal)"
+ },
  "prueba": {
   "arbol": {
    "tasa_toque": 0.20098223694114106,
@@ -10186,5 +10467,5 @@
   "version_sklearn": "1.9.1",
   "recarga_coincide": true
  },
- "tiempo_ejecucion_min": 19.1
+ "tiempo_ejecucion_min": 32.2
 }
