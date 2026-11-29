@@ -166,7 +166,7 @@ VARIABLES = ["abs_r", "sigma20_sigma252", "sigma252", "k"]   # las tres de magni
 CRITERIOS_CONSERVACION = {"tasa_pp": 0.03, "mediana_sigma_rel": 0.20, "decil_pp": 0.05}   # tolerancias de la partición (spec §6)
 SIM_BLOQUE_SEMANAS = 12              # bloque de la simulación: un trimestre, como el bloque de la entrega 1
 SIM_REPS = 2000                      # réplicas de la simulación de salidas
-SIM_REPS_RF11 = 500                  # réplicas de la simulación en el flujo de baja latencia (RF11)
+SIM_REPS_RF11 = SIM_REPS             # réplicas en el flujo de baja latencia (RF11): las mismas 2000 de la evaluación (una sola fuente; ~1 ms más por petición)
 SIM_HORIZONTE_SEMANAS = 52           # horizonte fijo de la simulación: un año
 MIN_HIST_SEM_SIM = 104               # semanas de historia mínima para simular (2 años; convención del proyecto): con menos, prob = nan
 N_SUBLOTES_IC = 20                   # sublotes de réplicas con los que se estima el error de simulación de `simular_salidas`
