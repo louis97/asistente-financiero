@@ -34,7 +34,7 @@ header-includes:
 
 **Repositorio:** <https://github.com/louis97/asistente-financiero> · **Rama de entrega:** `entrega-2` · **Video:** <https://youtu.be/Iq7q1Tdo3gA> · **Dashboard:** <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/> · **API:** <https://asistente-api-srpx.onrender.com/estado> · **Trabajo individual autorizado por el profesor.**
 
-*Convención. Las referencias del tipo "nb04 §2.7" remiten al notebook 04, sección 2.7, del repositorio.*
+*Este reporte incluye los resultados de la entrega 1, ajustados según la retroalimentación del profesor. Convención: las referencias del tipo "nb04 §2.7" remiten al notebook 04, sección 2.7, del repositorio.*
 
 ## 1. Problema, organización y KPI
 
@@ -134,11 +134,11 @@ El trabajo sigue ASUM-DM, metodología del curso. Cada pregunta tiene una hipót
 | P1: caídas semanales fuertes, más frecuentes que lo normal | 3,08 % [2,46 %; 3,92 %]; umbral 3,83 % | No se rechaza H0 / no accionable |
 | P2: el quintil barato sube su P/E normalizado más que el caro (trampa de valor como asociación: la diferencia viene de las utilidades, no del precio) | +0,153 anual [+0,091; +0,221]; umbral 0,03 | Se rechaza H0 / accionable |
 | P3: el barato rinde más que el caro frente al XLP | +0,006 anual [−0,032; +0,049]; umbral 0,05 | No se rechaza H0 / no accionable |
-| P4: los 7 indicadores técnicos mejoran la AUC lineal | Mayor efecto (dist_sma50): −0,024 [−0,066; +0,026]; umbral 0,01 | No se rechaza H0 en los 7 / no accionable |
+| P4: los 7 indicadores técnicos mejoran la AUC lineal | Mayor efecto (dist_sma50): −0,024 [−0,066; +0,026] (IC 99,3 %, Bonferroni por 7 pruebas); umbral 0,01 | No se rechaza H0 en los 7 / no accionable |
 | P5 (confirmatoria: industria elegida mirando este efecto): el XLP explica más que el SPY el retorno semanal | R² adicional mediano 0,225 [+0,175; +0,291]; umbral 0,05 | Se rechaza H0 / accionable |
-| P6 (diaria): la turbulencia se agrupa (P(T\|T): probabilidad de otra sesión turbulenta tras una turbulenta) | P(T\|T) 0,305 [0,275; 0,340]; umbral 0,30 | Se rechaza H0 / efecto real, magnitud incierta |
+| P6 (diaria): la turbulencia se agrupa (P(T\|T): probabilidad de otra sesión turbulenta tras una turbulenta) | P(T\|T) 0,305 [0,275; 0,340]; umbral 0,30; diferencia con P(T\|no T) (probabilidad tras una sesión no turbulenta): +0,116 [+0,094; +0,147] | Se rechaza H0 / efecto real, magnitud incierta |
 
-Con la corrección de Holm por multiplicidad, las cuatro pruebas que rechazan siguen rechazando (P2, P5 y P6, diaria y semanal) (nb03 §4–§5, nb04 §2–§8).
+Con la corrección de Holm por multiplicidad (13 pruebas), las cuatro pruebas que rechazan siguen rechazando (P2, P5 y P6, diaria y semanal) (nb03 §4–§5, nb04 §2–§8).
 
 **Etiqueta por conjunto.** La etiqueta marca si el precio toca el nivel antes de subir una volatilidad, dentro de 60 días hábiles. Con k, la distancia del nivel al precio medida en volatilidades, igual a 1, su tasa es 14,0 % en entrenamiento, 22,4 % en validación y 20,6 % en prueba, cerca del 18,39 % de la entrega 1 (otra partición).
 
@@ -160,7 +160,7 @@ La preparación convierte los precios diarios de las 21 empresas en una fila por
 
 ![Del dato a la lectura: bloques del proyecto. Los bloques 3 a 6 son esta sección. Se parte de 93 954 filas de precios sin vacíos y se llega a 339 528 filas utilizables (una por fecha, empresa y k).](assets/diagrama_bloques.png){width=100%}
 
-**Variables, solo hacia atrás.** Por fecha se calculan el retorno diario absoluto, σ20 y σ252 (volatilidad de las últimas 20 y 252 sesiones) y su cociente. Recalcular cada fecha solo con los precios hasta ese día da los mismos valores; un control con σ252 centrada cambia en 125 fechas, así que la prueba detecta la fuga (nb05 §2).
+**Variables, solo hacia atrás.** Por fecha se calculan el retorno diario absoluto, σ20 y σ252 (volatilidad de las últimas 20 y 252 sesiones) y su cociente. Recalcular cada fecha solo con los precios hasta ese día da los mismos valores; un control con σ252 centrada cambia en 125 fechas, así que la prueba detecta la fuga (nb05 §3).
 
 **Etiqueta.** Vale 1 si, dentro de N = 60 sesiones, el precio toca el nivel k · σ252 · √60 por debajo del actual antes de subir una volatilidad (σ252 · √60 hacia arriba, la línea de escape); vale 0 si primero sube o se agota el plazo. k mide la distancia del nivel en volatilidades; se usan k = 0,5; 1; 1,5 y 2. Con k = 1 coincide con el análisis de la entrega 1: n = 47 544 y tasa 0,1839 hasta 2018-12-31 (nb05 §5). Limitación: con k = 1,5 y 2 la tasa de toque es menor de 10 % en los tres conjuntos (pocos positivos).
 
@@ -198,11 +198,11 @@ La conservación de la distribución de cada conjunto frente al total se evalúa
 
 | Criterio | Entrenamiento | Validación | Prueba |
 |---|---|---|---|
-| Tasa de toque, dif. ≤ 3 pp | No: 5,49 | No: 3,54 | Sí: 1,70 |
+| Tasa de toque, dif. ≤ 3 pp (puntos porcentuales) | No: 5,49 | No: 3,54 | Sí: 1,70 |
 | Mediana de σ252, dif. ≤ 20 % | Sí: −13,6 % | Sí: −9,0 % | Sí: +15,4 % |
 | Peso por decil, dif. ≤ 5 pp | No: 10,14 | No: 7,90 | No: 8,31 |
 
-No se conservan 5 de 9 (nb06 §3). Razones: la partición cronológica no se rebalancea y cambió el régimen de volatilidad (σ252 mediana 0,0104, 0,0109 y 0,0138).
+No se conservan 5 de 9 (nb06 §5). Razones: la partición cronológica no se rebalancea y cambió el régimen de volatilidad (σ252 mediana 0,0104, 0,0109 y 0,0138).
 
 **Amenazas.** El modelo se entrena en una época más tranquila que la que enfrentará; se leen los resultados año por año. En 10 de 12 diferencias de tasa el IC95 incluye 0. La prueba ya se vio en la entrega 1 para elegir variables; ahora el modelo se elige solo con validación (2015 a 2018) y la prueba se mide una vez.
 
@@ -210,7 +210,7 @@ No se conservan 5 de 9 (nb06 §3). Razones: la partición cronológica no se reb
 
 ## 7. Modelos
 
-**Qué se entrenó.** Tres familias y 25 combinaciones de hiperparámetros: árbol de decisión (profundidad 2 a 5 × hoja mínima 500 o 2 000; 8), SVM (lineal con C: 4; RBF (núcleo radial, no lineal) con C × γ: 9) y regresión logística (C: 4). Cuatro variables (magnitud del retorno, σ20/σ252 con σ20 la volatilidad de 20 sesiones, σ252 y k); se entrenó con 20 160 filas (2010 a 2014). La logística se agregó tras ver las otras 21 (el ganador no cambió) (nb07 §1; [detalle y matriz de supuestos](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)).
+**Qué se entrenó.** Tres familias y 25 combinaciones de hiperparámetros: árbol de decisión (profundidad 2 a 5 × hoja mínima 500 o 2 000; 8), SVM (lineal con C: 4; RBF (núcleo radial, no lineal) con C × γ: 9) y regresión logística (C: 4). Cuatro variables (magnitud del retorno, σ20/σ252 con σ20 la volatilidad de 20 sesiones, σ252 y k); se entrenó con 20 160 filas (2010 a 2014); el ganador se reentrenó con 2010 a 2018 antes de medirlo una sola vez en la prueba, y es el modelo que sirve la API. La logística se agregó tras ver las otras 21 (el ganador no cambió) (nb07 §1; [detalle y matriz de supuestos](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)).
 
 **Métricas.** El **AUC** mide qué tan bien el modelo ordena los casos que tocan el nivel por encima de los que no (0,5 es azar). El **Brier** es el error cuadrático de la probabilidad. El **BSS** es 1 − Brier(modelo) ÷ Brier(referencia); 0 iguala la referencia. Referencias: la tasa de toque constante y la **línea base por decil** (tasa histórica en cada casilla de 10 deciles de σ252 × 4 valores de k).
 
@@ -224,9 +224,7 @@ No se conservan 5 de 9 (nb06 §3). Razones: la partición cronológica no se reb
 | Logística | C = 0,01 | no calculado | no calculado | +0,0107 [+0,0012; +0,0202] |
 | Línea base por decil × k | | 0,7712 | 0,1504 | 0 |
 
-De la logística solo se reportó el ΔAUC.
-
-**Prueba del ganador.** *Umbral práctico:* ΔAUC ≥ 0,03, fijado antes. *H0:* ΔAUC = 0 (AUC del árbol menos el de la línea base); *H1:* ΔAUC > 0; α = 0,05. *Supuestos:* las filas vecinas son casi copias (autocorrelación mediana 0,883 a una sesión y −0,037 a 60) y los cuatro k de una fecha y acción se parecen (correlación media 0,486); por eso la decisión sale de un bootstrap (remuestreo con reposición de bloques de 60 fechas; 1 898 fechas en 32 bloques), no del p-value; α = 0,05 fija el nivel del IC95. La matriz completa de supuestos está en nb07 §6. *Estimación:* ΔAUC −0,0183, IC95 [−0,0261; −0,0120]. *Efecto:* BSS frente a la línea base −0,0018 [−0,0088; +0,0032]. *Decisión estadística:* no se rechaza H0; el IC queda entero bajo 0. *Decisión de negocio:* no accionable, el límite inferior (−0,0261) no alcanza 0,03. **El modelo no supera la línea base**: el ΔAUC es negativo en 7 de 8 años de prueba (solo 2019 es positivo, +0,0018; el peor es 2020, −0,0523), y en validación (2015 a 2018) su BSS frente a la línea base va de −0,0032 a +0,0059. Ningún otro candidato llega a 0,03; la logística supera a la línea base por poco, sin ajuste por comparaciones múltiples.
+**Prueba del ganador.** *Umbral práctico:* ΔAUC ≥ 0,03, fijado antes. *H0:* ΔAUC = 0 (AUC del árbol menos el de la línea base); *H1:* ΔAUC > 0; α = 0,05. *Supuestos:* las filas vecinas son casi copias (autocorrelación mediana 0,883 a una sesión y −0,037 a 60) y los cuatro k de una fecha y acción se parecen (correlación media 0,486); por eso la decisión sale de un bootstrap (remuestreo con reposición de bloques de 60 fechas; 1 898 fechas en 32 bloques), no del p-value; el IC95 bilateral equivale a α = 0,025 unilateral, más estricto que 0,05. La matriz completa de supuestos está en nb07 §6. *Estimación:* ΔAUC −0,0183, IC95 [−0,0261; −0,0120]. *Efecto:* BSS frente a la línea base −0,0018 [−0,0088; +0,0032]. *Decisión estadística:* no se rechaza H0; el IC queda entero bajo 0. *Decisión de negocio:* no accionable, el límite inferior (−0,0261) no alcanza 0,03. **El modelo no supera la línea base**: el ΔAUC es negativo en 7 de 8 años de prueba (solo 2019 es positivo, +0,0018; el peor es 2020, −0,0523), y en validación (2015 a 2018) su BSS frente a la línea base va de −0,0032 a +0,0059. Ningún otro candidato llega a 0,03; la logística supera a la línea base por poco, sin ajuste por comparaciones múltiples.
 
 **Qué sí explica.** Casi todo lo explica k (importancia 0,978; σ252, 0,022) y el AUC del árbol dentro de cada k es 0,5006 en promedio. Cuanto más lejos el nivel, menos toca (38,6 % con k = 0,5; 0,8 % con k = 2). Ni el signo del retorno (ΔBSS 0,0000) ni los 7 indicadores técnicos ayudan. Supera a la línea base en 8 de 21 acciones; la peor es WMT (BSS −0,0222).
 
@@ -242,7 +240,7 @@ De la logística solo se reportó el ΔAUC.
 | 1 a 4 (tiempo, pantallas, latencia, decisiones) | ninguna; se miden en la sesión 3 | nada sobre ellos |
 
 
-**Valor.** Con beneficio B (ganancia si el precio toca el nivel) y costo C (pérdida si la señal falla), una señal compensa si recall/fall-out ≥ (1 − p)/p. El recall es la fracción de los toques reales que la señal avisa; el fall-out, la fracción de los no toques que marca por error; p = 0,2010 es la tasa de toque en la prueba. Se exige 3,98 en general; el árbol da 1,06 (k = 0,5, el caso más favorable, con el umbral elegido en validación). La razón B/C con las respuestas de la sesión 2 es 0,78 (mínimo), 1,26 (central) y 1,97 (máximo); B viene solo de la respuesta del autor: **no es una medición** (nb07, cálculo de valor).
+**Valor.** Con beneficio B (ganancia si el precio toca el nivel) y costo C (pérdida si la señal falla), una señal compensa si recall/fall-out ≥ (1 − p)/p. El recall es la fracción de los toques reales que la señal avisa; el fall-out, la fracción de los no toques que marca por error; p es la tasa de toque. Con los cuatro k mezclados (p = 0,2010 en la prueba) se exige 3,98; con k = 0,5, el caso más favorable, se exige 1,59 (p de entrenamiento 0,3858) y el árbol da 1,06 con el corte elegido en validación. La razón B/C con las respuestas de la sesión 2 es 0,78 (mínimo), 1,26 (central) y 1,97 (máximo); B viene solo de la respuesta del autor: **no es una medición** (nb07, cálculo de valor).
 
 **Simulación de salidas** (52 semanas; 1 848 orígenes en prueba; nb08). Con k = 0,5; 1 y 1,5, el BSS en prueba frente a la tasa de 2011 a 2013 es 0,1601; 0,3478 y 0,288, pero la probabilidad sale alta: con k = 1 dijo 0,4117 y pasó 0,2927, y el error de calibración (0,1101; 0,119; 0,0718) no cumple el criterio de 0,05. Es orientación, no pronóstico.
 
@@ -269,13 +267,13 @@ Las rutas con registro piden alias y código personal (12 o más caracteres). La
 
 ### Reglas visibles para el usuario
 
-- **Industria no validada (requerimiento RF11 de la entrega 1).** Para un ticker fuera de la industria piloto, el dashboard muestra una insignia y un aviso sobre las probabilidades; la lectura fundamental y el panel de riesgo sí se muestran. Si el ticker no está en los datos, la API lo descarga de EDGAR a demanda, con caché de 24 horas.
+- **Industria no validada (requerimiento de la entrega 1).** Para un ticker fuera de la industria piloto, el dashboard muestra una insignia y un aviso sobre las probabilidades; la lectura fundamental y el panel de riesgo sí se muestran. Si el ticker no está en los datos, la API lo descarga de EDGAR a demanda, con caché de 24 horas.
 - **Horizonte de la simulación:** 52 semanas, no editable.
 - **Apoyo a la decisión:** el producto muestra lecturas; la decisión es del usuario.
 
 ### Despliegue y arranque en frío
 
-- API: <https://asistente-api-srpx.onrender.com/estado>. Dashboard: <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/>. Para verlo en uso, basta abrir el enlace.
+- API: <https://asistente-api-srpx.onrender.com/estado>. Dashboard: <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/>. Documentación de las rutas: <https://asistente-api-srpx.onrender.com/docs>.
 - En el plan gratuito de Render la API se duerme tras unos 15 minutos sin tráfico. La primera petición tarda cerca de 1 minuto.
 - Si la tarea diaria falla, no escribe nada y el dashboard sigue mostrando el último dato bueno, con su fecha visible.
 - Límite declarado: la API, de uso académico, no limita el uso por cliente.
@@ -318,7 +316,7 @@ Ambos lograron cada acción, el colega con ayuda una vez (panel de riesgo bajo e
 - **Sesión 2 asíncrona:** el colega no entendió una pregunta de valor y no la respondió; el beneficio estimado viene de una sola persona.
 - **Arranque en frío:** la API gratuita duerme; la primera llamada tarda cerca de 1 minuto.
 - **Datos viejos:** el dashboard decía "industria sin comparar" en las 21 empresas; desde el 2026-11-27 entran 16 pares.
-- **Mercado distinto entre épocas:** la σ252 mediana pasa de 0,0104 en entrenamiento a 0,0138 en prueba. De 9 criterios de conservación de la distribución, 5 fallan (la tasa de toque y el peso por decil de σ252); la σ252 sí cumple (nb06, celda 15; [09_validacion.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/09_validacion.md)).
+- **Mercado distinto entre épocas:** la σ252 mediana pasa de 0,0104 en entrenamiento a 0,0138 en prueba. De 9 criterios de conservación de la distribución, 5 fallan (la tasa de toque y el peso por decil de σ252); la σ252 sí cumple (nb06 §5; [09_validacion.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/09_validacion.md)).
 
 **3. Impacto en los KPI.** Línea base declarada (sesión 2) frente a medición con reloj (sesión 3); asociación, no causa; cifras por rol en la sección 9. El tiempo por acción quedó bajo la meta en ambos. Las ventanas por acción bajaron de 3–5 a 2, sin llegar a 1. La latencia sigue sin medición. Las decisiones anotadas se cumplen solo en el autor. La confianza no llegó a la meta. La razón beneficio/costo es 0,78 (mínimo), 1,26 (central) y 1,97 (máximo): es una estimación con las respuestas de la sesión 2, no una medición (nb07 §8). *Qué cambia:* el tiempo por acción bajó con la herramienta, en asociación, no como efecto probado. *Qué no cambia:* la confianza en la probabilidad, coherente con el punto 5.
 
@@ -330,7 +328,7 @@ Ambos lograron cada acción, el colega con ayuda una vez (panel de riesgo bajo e
 - **Más años de validación:** son 4, y 14 de 25 combinaciones de modelo quedaron empatadas ([10_modelos.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)).
 - **Más usuarios:** hoy son dos.
 
-**5. ¿El mejor modelo es suficiente?** **No, como señal de probabilidad.** En la prueba (2019 a 2026) el árbol obtiene un AUC de 0,753 (0,5 es azar) frente a 0,771 de la regla simple por volatilidad (nb07 §5). La diferencia (ΔAUC) es −0,0183, con IC95 por bootstrap de bloques de fechas [−0,0261; −0,0120]. No se rechaza H0 (el árbol no es mejor) y la decisión de negocio es "no accionable". Casi todo lo explica la distancia `k` al nivel: dentro de cada `k`, el AUC del árbol es 0,50 ([10_modelos.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)). Los 7 indicadores técnicos tampoco mejoran el modelo (sección 7). *Qué cambia:* la probabilidad de entrada se presenta como referencia, no como señal. *Qué no cambia:* el aporte del producto: seis niveles con lectura fundamental, simulación de salidas, panel de riesgo y registro de decisiones. Con n = 2 no se concluye más.
+**5. ¿El mejor modelo es suficiente?** **No, como señal de probabilidad.** En la prueba (2019 a 2026) el árbol ordena los casos peor que la línea base, la regla simple por volatilidad (AUC 0,753 frente a 0,771; 0,5 es azar; nb07 §5), y todo el rango plausible de la diferencia queda bajo cero: no es accionable (§7). Casi todo lo explica la distancia `k` al nivel: con la misma `k`, el árbol ordena como el azar (AUC 0,50; [10_modelos.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)). Con los 7 indicadores técnicos no se detecta mejora (§7). *Qué cambia:* la probabilidad de entrada se presenta como referencia, no como señal. *Qué no cambia:* el aporte del producto: seis niveles con lectura fundamental, simulación de salidas (orientativa: sus probabilidades salen altas frente a lo observado, §7), panel de riesgo y registro de decisiones. Con n = 2 no se concluye más.
 
 **Acciones próximas del proyecto** (de desarrollo, no consejos de inversión): validar con al menos 3 inversores y medir el KPI 3; replicar el pipeline en una segunda industria ([07_conclusiones.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_1/07_conclusiones.md), §7.4); probar variables de contexto de mercado y `k` continuo, entrenar con todas las filas y reentrenar por año ([10_modelos.md](https://github.com/louis97/asistente-financiero/blob/entrega-2/docs/entrega_2/10_modelos.md)).
 
