@@ -69,7 +69,7 @@ Resumen corto y honesto. Las conclusiones completas del punto 13 están en [`doc
 | 12. Bitácora con el stakeholder | [`docs/entrega_2/12_bitacora.md`](docs/entrega_2/12_bitacora.md); hojas y respuestas de las sesiones en [`docs/entrega_2/12_sesiones/`](docs/entrega_2/12_sesiones); evidencia de la entrega 1: [`validacion_stakeholder.md`](docs/entrega_1/validacion_stakeholder.md), [`evidencia_diagnostico.md`](docs/entrega_1/evidencia_diagnostico.md) |
 | 13. Conclusiones finales | [`docs/entrega_2/13_conclusiones.md`](docs/entrega_2/13_conclusiones.md) |
 | 14. Autoevaluación y evaluación grupal | Formulario externo que envía el curso el día posterior a la entrega; no está en el repositorio |
-| Reporte PDF (≤ 12 páginas) | `entregables/entrega_2/reporte.pdf`: pendiente, se agrega al final. Entrega 1: [`reporte.pdf`](entregables/entrega_1/reporte.pdf) |
+| Reporte PDF (≤ 12 páginas) | [`reporte.pdf`](entregables/entrega_2/reporte.pdf), con su fuente [`reporte.md`](entregables/entrega_2/reporte.md). Entrega 1: [`reporte.pdf`](entregables/entrega_1/reporte.pdf) |
 | Diapositivas | `entregables/entrega_2/presentacion.pptx`: pendiente, se agrega al final. Entrega 1: [`presentacion.pptx`](entregables/entrega_1/presentacion.pptx) |
 | Video (≤ 12 min) | Entrega 2: pendiente, se agrega al final. Entrega 1 (e1): <https://youtu.be/NGZdh3TD46E> |
 | Uso de IA | [`USO_IA.md`](USO_IA.md) |
@@ -93,7 +93,7 @@ asistente-financiero/
 │   ├── entrega_1/   puntos 1 a 7, glosario y evidencias
 │   └── entrega_2/   08_preparacion.md, 09_validacion.md, 10_modelos.md, 11_producto.md, 12_bitacora.md, 12_sesiones/, 13_conclusiones.md
 ├── scripts/         mockup.py, diagramas.py, actualizar_datos.py, generar_hash_codigo.py
-├── entregables/     entrega_1/ (reporte, diapositivas, assets) y entrega_2/assets/ (figuras)
+├── entregables/     entrega_1/ (reporte, diapositivas, assets) y entrega_2/ (reporte, assets)
 └── .github/workflows/actualizar.yml   tarea diaria de datos
 ```
 
@@ -131,7 +131,7 @@ API_URL=http://localhost:8000 uv run streamlit run app/dashboard/app.py
 
 `ACCESO_ABIERTO=1` desactiva el código de acceso y solo vale en local. Sin `SUPABASE_URL` y `SUPABASE_KEY`, el registro de decisiones no funciona (`/estado` da `supabase_ok: false`); las lecturas sí. Despliegue completo (Supabase, Render, Streamlit, GitHub Actions) y secretos: [`docs/entrega_2/11_producto.md`](docs/entrega_2/11_producto.md). Los secretos nunca están en el repositorio.
 
-Reporte PDF de la entrega 1 (opcional): `cd entregables/entrega_1 && pandoc reporte.md -o reporte.pdf --pdf-engine=tectonic`.
+Reporte PDF de la entrega 1 (opcional): `cd entregables/entrega_1 && pandoc reporte.md -o reporte.pdf --pdf-engine=tectonic`. Entrega 2: `cd entregables/entrega_2 && pandoc reporte.md -o reporte.pdf --pdf-engine=tectonic --resource-path=.:assets`.
 
 ## 7. Dependencias
 
