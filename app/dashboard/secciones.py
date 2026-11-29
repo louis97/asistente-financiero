@@ -454,14 +454,15 @@ def recuadro_desempeno(modelo, ticker):
         arriba = sum(1 for t in tramos if t["ic_lo"] > t["p_media"])               # el rango queda por encima de lo que dijo el modelo
         abajo = sum(1 for t in tramos if t["ic_hi"] < t["p_media"])
         coh = len(tramos) - arriba - abajo
+        st.caption(f"Calibración: en {coh} de {len(tramos)} grupos no se ve diferencia entre lo que dijo el modelo y lo que pasó; "
+                   f"en {arriba} pasó más de lo dicho y en {abajo} pasó menos.")
         with st.expander("Diagrama de calibración: cuando el modelo dijo x %, ¿pasó x %?"):
             g, t = st.columns([1, 1])
             fig = figura_calibracion(modelo)
             g.pyplot(fig, width="stretch")
             plt.close(fig)
-            t.markdown(f"Cada punto es lo que dijo el modelo (horizontal) frente a lo que pasó de "
-                       f"verdad (vertical); la barra es el rango probable de lo que pasó. Si la barra cruza la diagonal, con estos datos no se ve "
-                       f"diferencia. En {coh} de {len(tramos)} grupos no se ve diferencia; en {arriba} pasó más de lo dicho y en {abajo} pasó menos.")
+            t.markdown("Cada punto es lo que dijo el modelo (horizontal) frente a lo que pasó de verdad (vertical); la barra es el rango probable "
+                       "de lo que pasó. Si la barra cruza la diagonal, con estos datos no se ve diferencia.")
             t.dataframe(pd.DataFrame([{"El modelo dijo (promedio del grupo)": pct(x.get("p_media"), 1),
                                        "Pasó de verdad": pct(x["tasa_obs"]), "Rango probable": rango(x["ic_lo"], x["ic_hi"]),
                                        "Filas de la prueba": f"{x['n']:,}".replace(",", ".")} for x in todos]),
