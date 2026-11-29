@@ -53,6 +53,8 @@ def _mensaje(e: dict) -> str:
         return f"La unidad de «{campo}» debe ser «precio» o «pe»"
     if tipo == "string_pattern_mismatch":
         return "El ticker debe tener de 1 a 6 caracteres: letras mayúsculas, punto o guion"
+    if tipo == "value_error":
+        return str(e.get("ctx", {}).get("error") or e["msg"])
     if tipo == "missing":
         return f"Falta el campo «{campo}»"
     return f"«{campo}»: {e['msg']}"

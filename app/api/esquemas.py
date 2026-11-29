@@ -36,14 +36,27 @@ class PedidoLecturas(_ConTicker):
     salidas: list[Nivel] = Field(min_length=3, max_length=3)
 
 
-class Decision(_ConTicker):
+class _DecisionBase(_ConTicker):
     ticker: str = Field(pattern=TICKER_RE)
     nivel: str = Field(min_length=1, max_length=60)
     lectura: dict[str, Any] = Field(default_factory=dict)
     nota: str = Field(default="", max_length=2000)
 
 
-class DecisionGuardada(Decision):
+class Decision(_DecisionBase):
+    """Lo que se recibe: la nota (el motivo) es obligatoria, también si no viene."""
+    nota: str = Field(default="", max_length=2000, validate_default=True)
+
+    @field_validator("nota")
+    @classmethod
+    def _nota_obligatoria(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("La nota (el motivo de la decisión) es obligatoria")
+        return v
+
+
+class DecisionGuardada(_DecisionBase):
+    """Lo que se devuelve: las decisiones guardadas antes de esta regla pueden tener la nota vacía."""
     id: int
     fecha: str
 
@@ -62,6 +75,7 @@ class Probabilistica(BaseModel):
     ic_lo: float | None        # error de simulación, no la incertidumbre del futuro
     ic_hi: float | None
     semanas_mediana: float | None
+    fuera_rango: Literal["lejos", "cerca"] | None = None  # k de la salida fuera de las distancias probadas (0,5 a 1,5): se avisa, no se recorta
 
 
 class LecturaNivel(BaseModel):

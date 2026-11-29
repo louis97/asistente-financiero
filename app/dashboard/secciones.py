@@ -10,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from app.dashboard.cliente import ErrorAcceso, ErrorServicio, ErrorValidacion
-from app.dashboard.textos import (ALGORITMOS, COMO_LEER_SIMULACION, COMO_LEER_TECNICA, NOMBRES_NIVEL, DISCLAIMER, GLOSARIO_BOLSILLO,
+from app.dashboard.textos import (ALGORITMOS, COMO_LEER_SIMULACION, COMO_LEER_TECNICA, ESCALERA_ARBOL, NOMBRES_NIVEL, DISCLAIMER, GLOSARIO_BOLSILLO,
                                   LEYENDA_ASESORIA, NOTA_FUNDAMENTAL, PERIODO_PRUEBA, PREGUNTAS, SUBTITULO_BANNER, TOOLTIPS, VOL_52S)
 
 # Paleta del mockup (validada con el validador de dataviz: azul y naranja separables con visión normal y con daltonismo)
@@ -49,7 +49,7 @@ def rango(lo, hi):
 
 
 def pctil(x):
-    return None if x is None else f"p{round(x * 100)}"
+    return None if x is None else ("p100 (máx.)" if round(x * 100) == 100 else f"p{round(x * 100)}")
 
 
 def _nombre(n):
@@ -133,11 +133,12 @@ def _fila(i, n, adv, industria_validada):
         t = n["tecnica"]
         pref = {"lejos": "como máximo ", "cerca": "al menos "}.get(t.get("fuera_rango") if t else None, "")
         cal = "" if pref else f" · rango observado desde 2019 {rango(t['ic_lo'], t['ic_hi'])}" if t else ""
-        tec = (f"{pref}{pct(t['prob'])} · línea base {pct(t['linea_base'])}{cal}" if t and t["prob"] is not None else
+        tec = (f"{pref}{pct(t['prob'])} · línea base {pref}{pct(t['linea_base'])}{cal}" if t and t["prob"] is not None else
                f"{SIN_DATO}: " + _motivo(adv, "técnica", "historia", defecto="sin lectura técnica para este nivel"))
     else:
         p = n["probabilistica"]
-        prob = (f"{pct(p['prob'])} · precisión del cálculo {rango(p['ic_lo'], p['ic_hi'])}" if p and p["prob"] is not None else
+        fuera = " · fuera de lo probado" if p and p.get("fuera_rango") else ""         # el aviso de arriba trae las cifras del nivel
+        prob = (f"{pct(p['prob'])} · precisión del cálculo {rango(p['ic_lo'], p['ic_hi'])}{fuera}" if p and p["prob"] is not None else
                 f"{SIN_DATO}: " + _motivo(adv, "probabilística", "simulación", "historia", defecto="sin simulación para este nivel"))
     return {"Nivel": f"{_nombre(n)} ({n['tipo']})", "Precio": usd(n["precio"]),
             "% vs. precio actual": ("+" if n["pct_vs_actual"] > 0 else "") + pct(n["pct_vs_actual"], 0),
@@ -152,31 +153,60 @@ def _dif_simulacion(sim):
     return [x["prob_media"] - x["tasa_obs"] for x in (sim or {}).get("por_k", [])]
 
 
-def _como_leer_tecnica(lec):
+def _como_leer_tecnica(res):
     """Línea bajo la tabla con la primera entrada que tenga rango; vacía si ninguna lo tiene."""
+    lec = res["lecturas"]
     for n in lec["niveles"][:3]:
         t = n.get("tecnica")
         if not t or t.get("prob") is None or t.get("fuera_rango") or t.get("ic_lo") is None or not t.get("k"):
             continue
         vol = abs(math.log(1 + n["pct_vs_actual"])) / t["k"]        # 1 volatilidad de 60 días: k = ln(precio/nivel) / vol
+        arbol = ESCALERA_ARBOL if (res.get("modelo") or {}).get("n_hojas") else ""      # la escalera solo describe a un árbol
         return COMO_LEER_TECNICA.format(nombre=n["nombre"], p=pct(t["prob"]), precio=usd(n["precio"]), base=pct(t["linea_base"]),
-                                        rango=rango(t["ic_lo"], t["ic_hi"]),
+                                        rango=rango(t["ic_lo"], t["ic_hi"]), escalera=arbol,
                                         vol=f" (lo que {lec['ticker']} se mueve típicamente en 60 días: {pct(vol, 1)})")
     return ""
 
 
+def _puntos(difs):
+    """Diferencias dijo − pasó (fracciones) en puntos: «de 12 a 14 puntos de menos»; si cambian de signo, se dan con signo."""
+    pts = [round(d * 100) for d in difs]
+    if min(pts) > 0 or max(pts) < 0:
+        a, b = min(abs(x) for x in pts), max(abs(x) for x in pts)
+        return (f"{a} puntos" if a == b else f"de {a} a {b} puntos") + (" de más" if min(pts) > 0 else " de menos")
+    firmado = lambda x: f"{x:+d}".replace("-", "−") if x else "0"
+    return f"entre {firmado(min(pts))} y {firmado(max(pts))} puntos según la distancia"
+
+
+def _frase_prueba(ticker, sim):
+    """Qué prometió de más o de menos la simulación en la prueba: promedio de las empresas, en cuántas y, si es de la piloto, la propia."""
+    difs = _dif_simulacion(sim)
+    if not difs or min(difs) <= 0:
+        return ""
+    de = (sim or {}).get("diferencia_por_empresa") or {}
+    ic = de.get("diferencia_ic") or {}
+    n_emp = next(iter(ic.values()))["n_empresas"] if ic else 21
+    txt = f"; en la prueba desde 2019 prometió {_puntos(difs)} en promedio de las {n_emp} empresas"
+    if ic:
+        pos = [ic[k]["empresas_diferencia_positiva"] for k in sorted(ic, key=float)]
+        txt += f", pero no en todas (de más en {', '.join(map(str, pos[:-1]))} y {pos[-1]} de las {n_emp}, según la distancia de la salida)"
+    propia = (de.get("por_empresa") or {}).get(ticker)
+    if propia:
+        txt += f"; en {ticker} prometió {_puntos([propia[k]['diferencia'] for k in sorted(propia, key=float)])}"
+    return txt + ". Léela como una cifra optimista en promedio, no como un error fijo"
+
+
 def _como_leer_simulacion(res):
-    """Línea bajo la tabla con la primera salida con probabilidad; la prueba sale de /modelo y se omite si no llega."""
+    """Línea bajo la tabla con la primera salida dentro de lo probado (o la primera con probabilidad); la prueba sale de /modelo y se omite si no llega."""
     lec = res["lecturas"]
-    for n in lec["niveles"][3:]:
-        p = n.get("probabilistica")
-        if not p or p.get("prob") is None:
-            continue
-        difs = _dif_simulacion((res.get("modelo") or {}).get("simulacion_prueba"))
-        prueba = f"; desde 2019 prometió de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos de más. Léela como optimista" if difs and min(difs) > 0 else ""
-        return COMO_LEER_SIMULACION.format(ticker=lec["ticker"], p=pct(p["prob"]), precio=usd(n["precio"]),
-                                           rango=rango(p["ic_lo"], p["ic_hi"]), prueba=prueba)
-    return ""
+    con_prob = [n for n in lec["niveles"][3:] if (n.get("probabilistica") or {}).get("prob") is not None]
+    if not con_prob:
+        return ""
+    n = next((x for x in con_prob if not x["probabilistica"].get("fuera_rango")), con_prob[0])
+    p = n["probabilistica"]
+    prueba = "" if p.get("fuera_rango") else _frase_prueba(lec["ticker"], (res.get("modelo") or {}).get("simulacion_prueba"))
+    return COMO_LEER_SIMULACION.format(ticker=lec["ticker"], p=pct(p["prob"]), precio=usd(n["precio"]),
+                                       rango=rango(p["ic_lo"], p["ic_hi"]), prueba=prueba)
 
 
 def tabla_niveles(res):
@@ -193,12 +223,12 @@ def tabla_niveles(res):
 
     cols = list(df.columns)
     ayudas = {cols[0]: TOOLTIPS["nivel"] + " " + " ".join(TOOLTIPS["nivel: " + n] for n in NOMBRES_NIVEL), cols[2]: TOOLTIPS["% vs. precio actual"], cols[3]: TOOLTIPS["P/E"],
-              cols[4]: TOOLTIPS["P/B"], cols[5]: "Percentil del P/E del nivel en la historia de la empresa y frente a la industria, solo si hay P/E. " + TOOLTIPS["percentil"] + " " + TOOLTIPS["P/E normalizado"],
-              cols[6]: TOOLTIPS["lectura técnica"] + " " + TOOLTIPS["modelo técnico"] + " Después de «·»: la línea base y el " + TOOLTIPS["rango observado desde 2019"],
+              cols[4]: TOOLTIPS["P/B"], cols[5]: "Percentil del P/E del nivel en la historia de la empresa y frente a la industria, solo si hay P/E. " + TOOLTIPS["percentil: historia e industria"] + " " + TOOLTIPS["P/E normalizado"],
+              cols[6]: TOOLTIPS["lectura técnica"] + " " + TOOLTIPS["modelo técnico"] + " Después de «·»: la línea base y el rango observado desde 2019: " + TOOLTIPS["rango observado desde 2019"],
               cols[7]: "Probabilidad de alcanzar la salida en 52 semanas, solo salidas. " + TOOLTIPS["lectura probabilística"] + " " + TOOLTIPS["precisión del cálculo"] + " " + TOOLTIPS["horizonte 52 semanas"]}
     cfg = {c: st.column_config.TextColumn(c, help=ayudas.get(c), width="large" if i >= 5 else "medium") for i, c in enumerate(cols)}
     st.dataframe(df.style.apply(colorear, axis=1), column_config=cfg, hide_index=True, width="stretch")
-    for linea in (_como_leer_tecnica(lec), _como_leer_simulacion(res)):
+    for linea in (_como_leer_tecnica(res), _como_leer_simulacion(res)):
         if linea:
             st.caption(linea)
 
@@ -225,7 +255,7 @@ def notas_fundamental(res):
 def _txt_caida(rg):
     fondo = f"el fondo fue el {rg['caida_maxima_fecha']}; " if rg.get("caida_maxima_fecha") else ""
     if rg.get("recuperacion_semanas") is not None:
-        rec = f"tardó {rg['recuperacion_semanas']} semanas en recuperarse"
+        rec = f"tardó {rg['recuperacion_semanas']} semanas, desde el fondo, en volver al máximo previo"
     elif rg.get("caida_maxima_fecha"):
         rec = "aún no se recupera"
     else:
@@ -239,14 +269,14 @@ def panel_riesgo(rg):
     fc = rg["frec_caidas_fuertes"]
     filas = [
         ("Cuánto se mueve en un año típico (volatilidad)", pct(rg["vol_anual"]), TOOLTIPS["σ (volatilidad)"],
-         "subida o bajada típica anual."),
-        ("Peor semana típica (1 de cada 20 cae al menos esto)", pct(rg["p5_semanal"]), TOOLTIPS["peor semana típica"],
-         "percentil 5 del retorno semanal."),
+         "desviación típica anual de los retornos diarios del último año."),
+        (f"Semana mala (1 de cada 20 cae al menos esto, desde {(rg.get('desde') or '')[:4] or 'el inicio de los datos'})", pct(rg["p5_semanal"]),
+         TOOLTIPS["semana mala"], "percentil 5 del retorno semanal de toda la historia."),
         ("Caídas semanales fuertes: observadas vs esperadas", f"{pct(fc['observada'])} vs {pct(fc['esperada'])}",
          TOOLTIPS["caídas semanales fuertes"], "semanas con caída fuerte: observadas frente a las esperadas si fueran independientes y con forma normal."),
         (f"Peor caída desde un pico (desde {(rg.get('desde') or '')[:4] or 'el inicio de los datos'})", pct(rg["caida_maxima"]),
          TOOLTIPS["caída máxima"], _txt_caida(rg)),
-        ("Cuánto se mueve con el mercado y el sector (R² · ΔR²)",
+        ("Cuánto de su variación semanal se asocia con el mercado y el sector (R² · ΔR²)",
          f"R² {num(rg['r2_mercado_sector'])} · ΔR² {num(rg['delta_r2_sector'])}", TOOLTIPS["R² y ΔR²"],
          "mercado = S&P 500 (SPY); sector = XLP, consumo defensivo. Fuera de la piloto solo se compara con el SPY."),
     ]
@@ -325,17 +355,16 @@ def grafico_niveles(res):
 
 
 def figura_calibracion(modelo):
-    tramos = modelo["calibracion_prueba"]
+    """Un punto por tramo: lo que dio el modelo (promedio del grupo, horizontal) frente a lo que pasó (vertical), con la barra del rango probable."""
+    tramos = [t for t in modelo["calibracion_prueba"] if t.get("p_media") is not None]
     fig, ax = plt.subplots(figsize=(4.6, 4.0), dpi=110, facecolor="white")
     ax.set_facecolor("white")
-    ax.plot([0, 1], [0, 1], color="#888888", ls="--", lw=1, label="Acierto perfecto")
+    ax.plot([0, 0.65], [0, 0.65], color="#888888", ls="--", lw=1, label="Acierto perfecto")
     for k, t in enumerate(tramos):
-        ax.fill_between([t["tramo_lo"], t["tramo_hi"]], t["ic_lo"], t["ic_hi"], color=AZUL, alpha=0.16, lw=0,
-                        label="Rango probable" if k == 0 else None)
-        ax.plot([t["tramo_lo"], t["tramo_hi"]], [t["tasa_obs"]] * 2, color=AZUL, lw=3, solid_capstyle="butt",
-                label="Lo que pasó de verdad" if k == 0 else None)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 0.7)
+        ax.errorbar(t["p_media"], t["tasa_obs"], yerr=[[t["tasa_obs"] - t["ic_lo"]], [t["ic_hi"] - t["tasa_obs"]]], fmt="o", color=AZUL, ms=6,
+                    capsize=3, lw=1.6, label="Lo que pasó de verdad (barra: rango probable)" if k == 0 else None)
+    ax.set_xlim(0, 0.65)
+    ax.set_ylim(0, 0.65)            # mismos límites: la diagonal queda a 45°; el rango más alto llega a 0,60
     ax.set_xlabel("Lo que dijo el modelo", fontsize=8, color="#333333")
     ax.set_ylabel("Lo que pasó de verdad", fontsize=8, color="#333333")
     f = mt.FuncFormatter(lambda v, _: f"{v * 100:.0f} %")
@@ -347,7 +376,7 @@ def figura_calibracion(modelo):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
         ax.spines[s].set_color("#bbbbbb")
-    ax.legend(loc="upper left", frameon=False, fontsize=7.5, labelcolor="#333333")
+    ax.legend(loc="lower right", frameon=False, fontsize=7.5, labelcolor="#333333")
     fig.tight_layout()
     return fig
 
@@ -362,23 +391,24 @@ def _explicacion(modelo, m):
     deciles, dist, hojas = len(modelo["cortes_decil_sigma"]) + 1, len(modelo["k_grid"]), modelo.get("n_hojas")
     lo, hi = m["delta_auc_ic95"]
     orden = ("ordena un poco peor" if hi < 0 else "ordena un poco mejor" if lo > 0 else "ordena igual")
-    simple = (f"El árbol es más simple: solo da {hojas} probabilidades distintas, por eso {orden}" if
-              modelo.get("algoritmo") == "arbol" and hojas else f"El modelo elegido {orden}")
+    simple = (f"El árbol es más simple (solo da {hojas} probabilidades distintas) y {orden}: dentro de una misma distancia da la misma probabilidad a todos los casos"
+              if modelo.get("algoritmo") == "arbol" and hojas else f"El modelo elegido {orden}")
     blo, bhi = m["bss_vs_linea_base_ic95"]
-    exacto = "empatan" if blo <= 0 <= bhi else ("el modelo es más exacto" if blo > 0 else "la línea base es más exacta")
-    return (f"Que el precio toque un nivel depende casi solo de qué tan lejos está, medido en volatilidades, y la línea base ya usa "
+    exacto = "no se encontró diferencia" if blo <= 0 <= bhi else ("el modelo es más exacto" if blo > 0 else "la línea base es más exacta")
+    return (f"Que el precio toque un nivel se asocia casi solo con qué tan lejos está, medido en volatilidades, y la línea base ya usa "
             f"eso: una tabla de {deciles} grupos de volatilidad × {dist} distancias = {deciles * dist} casillas. {simple} (ΔAUC {num(m['delta_auc'], 3)}, {_ic(lo, hi)}). En exactitud "
             f"de la probabilidad {exacto} ({num(m['bss_vs_linea_base'], 3)}, {_ic(blo, bhi)}"
             f"{', incluye el 0' if blo <= 0 <= bhi else ''}). Úsalo como referencia junto a la línea base.")
 
 
-def recuadro_desempeno(modelo):
+def recuadro_desempeno(modelo, ticker):
     m = modelo["metricas_prueba"]
     alg = ALGORITMOS.get(modelo.get("algoritmo"), modelo.get("algoritmo", "modelo"))
     with st.container(border=True):
         st.markdown(f"**Desempeño histórico del modelo técnico ({alg})**")
         st.caption(PREGUNTAS["desempeno"])
-        st.caption(f"Período de prueba: {PERIODO_PRUEBA}, datos que el modelo no vio al entrenarse. "
+        st.caption(f"Período de prueba: {PERIODO_PRUEBA}. Cifras de las 21 empresas de consumo defensivo juntas (no solo de {ticker}); datos que el modelo "
+                   "no vio al entrenarse, aunque esos mismos años se miraron antes para descartar indicadores, así que se leen como confirmación. "
                    "Se incluye para leer la probabilidad con contexto, errores incluidos.")
         st.info(_explicacion(modelo, m))
         c1, c2, c3, c4 = st.columns(4)
@@ -387,25 +417,28 @@ def recuadro_desempeno(modelo):
         c2.metric("AUC de la línea base", num(m["auc_linea_base"], 3), help=TOOLTIPS["línea base"])
         c3.metric("ΔAUC (modelo − línea base)", num(m["delta_auc"], 3), help=TOOLTIPS["ΔAUC"])
         c3.caption(f"IC95 [{num(m['delta_auc_ic95'][0], 3)}; {num(m['delta_auc_ic95'][1], 3)}]")
-        c4.metric("Brier (calibración)", num(m["brier"], 3), help=TOOLTIPS["Brier"])
-        c4.caption(f"Frente a la tasa promedio del entrenamiento: mejora {num(m['bss'], 3)} (IC95 [{num(m['bss_ic95'][0], 3)}; "
-                   f"{num(m['bss_ic95'][1], 3)}]). Frente a la línea base: {num(m['bss_vs_linea_base'], 3)} "
+        c4.metric("Brier (error de la probabilidad)", num(m["brier"], 3), help=TOOLTIPS["Brier"])
+        c4.caption(f"Frente a una tasa única del entrenamiento, igual para todas las distancias: mejora {num(m['bss'], 3)} (IC95 [{num(m['bss_ic95'][0], 3)}; "
+                   f"{num(m['bss_ic95'][1], 3)}]), sobre todo por conocer la distancia. Frente a la línea base, que también conoce la distancia: {num(m['bss_vs_linea_base'], 3)} "
                    f"(IC95 [{num(m['bss_vs_linea_base_ic95'][0], 3)}; {num(m['bss_vs_linea_base_ic95'][1], 3)}]).")
-        tramos = modelo["calibracion_prueba"]
-        arriba = sum(1 for t in tramos if t["ic_lo"] > t["tramo_hi"])
-        abajo = sum(1 for t in tramos if t["ic_hi"] < t["tramo_lo"])
+        todos = modelo["calibracion_prueba"]
+        tramos = [t for t in todos if t.get("p_media") is not None]                 # p_media lo deriva la API de las hojas del árbol
+        arriba = sum(1 for t in tramos if t["ic_lo"] > t["p_media"])               # el rango queda por encima de lo que dijo el modelo
+        abajo = sum(1 for t in tramos if t["ic_hi"] < t["p_media"])
+        mas = sum(1 for t in tramos if t["tasa_obs"] > t["p_media"])
         coh = len(tramos) - arriba - abajo
         st.markdown("**Diagrama de calibración**", help=TOOLTIPS["calibración"])
         g, t = st.columns([1, 1])
         fig = figura_calibracion(modelo)
         g.pyplot(fig, width="stretch")
         plt.close(fig)
-        t.markdown(f"Cuando el modelo dijo x %, ¿pasó x % de las veces? La barra azul es lo que pasó; si toca la "
-                   f"diagonal, acertó. Acertó en {coh} de {len(tramos)} tramos; en {arriba} pasó más de lo dicho (se quedó "
-                   f"corto), en {abajo} pasó menos.")
-        t.dataframe(pd.DataFrame([{"El modelo dijo": f"{pct(x['tramo_lo'])} a {pct(x['tramo_hi'])}",
+        t.markdown(f"Cuando el modelo dijo x %, ¿pasó x % de las veces? Cada punto es lo que dijo el modelo (horizontal) frente a lo que pasó de "
+                   f"verdad (vertical); la barra es el rango probable de lo que pasó. Si la barra cruza la diagonal, con estos datos no se ve "
+                   f"diferencia. En {coh} de {len(tramos)} grupos no se ve diferencia; en {arriba} pasó más de lo dicho y en {abajo} pasó menos. "
+                   f"En {mas} de {len(tramos)} lo que pasó fue mayor que lo dicho, aunque solo en {arriba} el rango lo respalda.")
+        t.dataframe(pd.DataFrame([{"El modelo dijo (promedio del grupo)": pct(x.get("p_media"), 1),
                                    "Pasó de verdad": pct(x["tasa_obs"]), "Rango probable": rango(x["ic_lo"], x["ic_hi"]),
-                                   "Lecturas": f"{x['n']:,}".replace(",", ".")} for x in tramos]),
+                                   "Filas de la prueba": f"{x['n']:,}".replace(",", ".")} for x in todos]),
                     column_config={"Rango probable": st.column_config.TextColumn("Rango probable", help=TOOLTIPS["rango probable"])},
                     hide_index=True, width="stretch")
 
@@ -459,17 +492,18 @@ def confianza_simulacion(modelo):
         st.markdown(
             f"Probada en {PERIODO_PRUEBA}, con datos que no vio, para salidas a {', '.join(num(x['k'], 1).removesuffix(',0') for x in g[:-1])} y {num(g[-1]['k'], 1).removesuffix(',0')} volatilidades ({VOL_52S}): "
             f"dijo {lista('prob_media')} y pasó {lista('tasa_obs')}. "
-            + (f"Sobreestima de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos." if sobre else "No muestra un sesgo claro."))
+            + (f"Sobreestima en promedio de {round(min(difs) * 100)} a {round(max(difs) * 100)} puntos." if sobre else "No muestra un sesgo claro."))
         tabla = pd.DataFrame([{"Distancia de la salida": _vol(x["k"]), "La simulación dijo": pct(x["prob_media"]),
                                "Pasó de verdad": pct(x["tasa_obs"])}
                               for x in g])
         izq, der = st.columns([1, 1])
         with izq:
             st.dataframe(tabla, hide_index=True, width="stretch", column_config={
-                "La simulación dijo": st.column_config.TextColumn("La simulación dijo", help=TOOLTIPS["simulación"]),
-                "Pasó de verdad": st.column_config.TextColumn("Pasó de verdad", help=TOOLTIPS["calibración"])})
-            st.caption(f"{g[0]['n_origenes']:,}".replace(",", ".") + f" fechas de partida, horizonte de {sim['horizonte_semanas']} semanas. "
-                       + f"Cada punto del gráfico es un tramo de unas {g[0]['calibracion'][0]['n']} fechas.")
+                "La simulación dijo": st.column_config.TextColumn("La simulación dijo", help=TOOLTIPS["simulación: dijo (prueba)"]),
+                "Pasó de verdad": st.column_config.TextColumn("Pasó de verdad", help=TOOLTIPS["simulación: pasó (prueba)"])})
+            st.caption(f"{g[0]['n_origenes']:,}".replace(",", ".") + f" casos (fecha de partida × empresa), horizonte de {sim['horizonte_semanas']} semanas. "
+                       + f"Cada punto del gráfico agrupa unos {g[0]['calibracion'][0]['n']} casos; los de fechas cercanas comparten parte del año, "
+                       "así que cuentan menos que casos independientes. Mira la tendencia, no un punto suelto.")
         with der:
             fig = figura_calibracion_simulacion(sim)
             st.pyplot(fig, width="stretch")
@@ -563,12 +597,37 @@ def edicion_niveles(res, cliente_fn):
 
 # ------------------------------------------------------------------ registro de decisiones (RF8)
 LECTURAS = ["Fundamental", "Técnica", "Probabilística"]
+MSG_NOTA = "Escribe el motivo de la decisión en la nota: es obligatoria para guardarla."
+
+
+def _cb_decision(cliente_fn, etiquetas):
+    """Guarda la decisión; sin nota (el motivo) no se guarda y el texto escrito se conserva."""
+    ss = st.session_state
+    ss["msg_registro"] = None
+    n = etiquetas[ss["reg_nivel"]]
+    lec = ss["res"]["lecturas"]
+    nota = ss["reg_nota"]
+    if not nota.strip():
+        ss["msg_registro"] = ("error", MSG_NOTA)
+        return
+    try:
+        cliente_fn().crear_decision(lec["ticker"], f"{_nombre(n)} ({n['tipo']})",
+                                    {"lectura_principal": ss["reg_lectura"], "decision": ss["reg_decision"], "precio": n["precio"],
+                                     "pct_vs_actual": n["pct_vs_actual"], "fecha_dato": lec["fecha_dato"]}, nota)
+    except ErrorAcceso:
+        ss["msg_registro"] = ("error", "Credenciales inválidas")
+        return
+    except (ErrorServicio, ErrorValidacion) as e:
+        ss["msg_registro"] = ("error", getattr(e, "mensaje", None) or getattr(e, "detalle", "No se pudo guardar la decisión."))
+        return
+    ss["reg_decision"], ss["reg_nota"] = "", ""
+    ss["msg_registro"] = ("ok", "Decisión guardada.")
 
 
 def registro_decisiones(res, cliente_fn):
     lec = res["lecturas"]
     with st.container(border=True):
-        st.markdown("**Registro de decisión** (lo escribe el usuario)")
+        st.markdown("**Registro de decisión** (lo escribe el usuario; la nota con el motivo es obligatoria)")
         st.caption(PREGUNTAS["registro"])
         if res["acceso"] != "ok":
             st.info("Inicia sesión con tu alias y código (barra lateral) y pulsa Calcular para registrar decisiones y ver "
@@ -576,25 +635,19 @@ def registro_decisiones(res, cliente_fn):
             return
         etiquetas = {f"{_nombre(n)} ({n['tipo']}) · {usd(n['precio'])} · {pct(n['pct_vs_actual'], 0)} vs. precio actual": n
                      for n in lec["niveles"]}
-        with st.form("form_registro", clear_on_submit=True):
-            sel = st.selectbox("Nivel", list(etiquetas), key="reg_nivel",
-                               help=TOOLTIPS["nivel"] + " " + " ".join(TOOLTIPS["nivel: " + n] for n in NOMBRES_NIVEL))
-            lectura = st.selectbox("Lectura que más pesó", LECTURAS, key="reg_lectura",
-                                   help="Fundamental: percentiles y múltiplos. Técnica: " + TOOLTIPS["lectura técnica"])
-            decision = st.text_input("Decisión", key="reg_decision", max_chars=120)
-            nota = st.text_area("Nota", key="reg_nota", max_chars=2000)
-            enviar = st.form_submit_button("Guardar decisión")
-        if enviar:
-            n = etiquetas[sel]
-            try:
-                cliente_fn().crear_decision(lec["ticker"], f"{_nombre(n)} ({n['tipo']})",
-                                            {"lectura_principal": lectura, "decision": decision, "precio": n["precio"],
-                                             "pct_vs_actual": n["pct_vs_actual"], "fecha_dato": lec["fecha_dato"]}, nota)
-                st.success("Decisión guardada.")
-            except ErrorAcceso:
-                st.error("Credenciales inválidas")
-            except (ErrorServicio, ErrorValidacion) as e:
-                st.error(getattr(e, "mensaje", None) or getattr(e, "detalle", "No se pudo guardar la decisión."))
+        with st.form("form_registro"):
+            st.selectbox("Nivel", list(etiquetas), key="reg_nivel",
+                         help=TOOLTIPS["nivel"] + " " + " ".join(TOOLTIPS["nivel: " + n] for n in NOMBRES_NIVEL))
+            st.selectbox("Lectura que más pesó", LECTURAS, key="reg_lectura",
+                         help="Fundamental: percentiles y múltiplos. Técnica: " + TOOLTIPS["lectura técnica"])
+            st.text_input("Decisión", key="reg_decision", max_chars=120)
+            st.text_area("Nota (el motivo de la decisión, obligatoria)", key="reg_nota", max_chars=2000)
+            st.form_submit_button("Guardar decisión", on_click=_cb_decision, args=(cliente_fn, etiquetas))
+        tipo, msg = st.session_state.get("msg_registro") or (None, None)
+        if tipo == "ok":
+            st.success(msg)
+        elif tipo == "error":
+            st.error(msg)
         st.markdown("**Historial de decisiones** (la más reciente primero)")
         try:
             filas = cliente_fn().decisiones()
@@ -624,8 +677,7 @@ def pie(res, estado):
     st.divider()
     st.markdown(":green[**Industria piloto: consumo defensivo (21 empresas, referentes SPY y XLP). "
                 "En otras industrias la pantalla avisa que el análisis no se ha probado.**]")
-    st.caption("Línea base por volatilidad: frecuencia histórica con la que el precio tocó niveles a la misma distancia en días de "
-               "volatilidad parecida. Si el modelo no la supera, no aporta.", help=TOOLTIPS["línea base"])
+    st.caption("Línea base por volatilidad: " + GLOSARIO_BOLSILLO["línea base (lectura técnica)"], help=TOOLTIPS["línea base"])
     fuente = _instantanea(estado["fuente_datos"])
     st.caption(f"Último dato: {estado['ultimo_dato'] or SIN_DATO} · último recálculo: {_fecha_hora(estado['ultimo_recalculo'])} · {fuente}."
                + (f" Datos de este ticker al {lec['fecha_dato']}." if lec else ""))

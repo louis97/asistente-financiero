@@ -10,7 +10,8 @@ from app.api.esquemas import (NOMBRES_ENTRADAS, NOMBRES_SALIDAS, LecturaNivel, N
                               RespuestaLecturas, Tecnica)
 import comunes as cm   # noqa: E402
 
-QUINTIL = 0.2                  # el "barato" de nb04 (percentil propio ≤ 0,2)
+QUINTIL = 0.2                  # corte fijo sobre el percentil propio para la lectura de cada nivel; nb04 usa 0,2 como fracción de empresas por fecha (las 4 de menor percentil), que no es lo mismo
+K_PROBADO_SAL = (0.5, 1.5)     # distancias de las salidas con que se probó la simulación (K_EVAL de nb08)
 MAX_DESFASE_PARES = 14         # días: un par cuyo último dato es más viejo que esto no entra al percentil de la industria
 MSG_PE = "P/E no calculable: utilidad por acción no positiva o no publicada"
 
@@ -93,9 +94,8 @@ def percentil_industria(datos: dt.DatosTicker, pe: float | None, fecha_corte=Non
 def _texto_trampa(p: float) -> str:
     """Solo lo propio del nivel; la explicación de la evidencia es común y la muestra el dashboard una vez."""
     pc = f"{p * 100:.0f} %"
-    if p <= QUINTIL:
-        return f"P/E normalizado en el percentil {pc[:-2].strip()} de su historia: queda en el 20 % más barato."
-    return f"P/E normalizado en el percentil {pc[:-2].strip()} de su historia: queda fuera del 20 % más barato."
+    pos = "está entre el 20 % más barato de su historia" if p <= QUINTIL else "está por encima del 20 % más barato de su historia"
+    return f"P/E normalizado en el percentil {pc[:-2].strip()} de su historia: {pos}."
 
 
 def _coma(x: float, dec: int) -> str:
@@ -106,7 +106,13 @@ def _aviso_rango(nombre: str, k: float, vol60: float, lejos: bool) -> str:
     """Una frase: distancia del nivel en volatilidades, qué es 1 volatilidad y hacia dónde puede estar sesgada la probabilidad."""
     sesgo = ("más lejos de lo que el modelo conoce; la probabilidad real probablemente es menor que la mostrada" if lejos else
              "más cerca de lo que el modelo conoce; la probabilidad real probablemente es mayor que la mostrada")
-    return (f"«{nombre}» queda a {_coma(k, 2 if k < 1 else 1)} volatilidades del precio (1 volatilidad = {_coma(vol60 * 100, 1)} %), {sesgo}.")
+    return (f"«{nombre}» queda a {_coma(k, 2 if k < 1 else 1)} volatilidades del precio (1 volatilidad ≈ {_coma(vol60 * 100, 1)} %), {sesgo}.")
+
+
+def _aviso_salida(nombre: str, k: float, vol52: float) -> str:
+    """Salida fuera de la distancia probada: no se sabe cuánto sobreestima la simulación (el aviso, como el de las entradas, lleva las cifras del nivel)."""
+    return (f"«{nombre}» queda a {_coma(k, 2 if k < 1 else 1)} volatilidades del precio (1 volatilidad ≈ {_coma(vol52 * 100, 1)} %), fuera de las "
+            f"{_coma(K_PROBADO_SAL[0], 1)} a {_coma(K_PROBADO_SAL[1], 1)} con que se probó la simulación; con esta salida no se sabe cuánto sobreestima.")
 
 
 def _fundamental(datos, precio, eps, bvps) -> dict:
@@ -193,13 +199,20 @@ def _probabilistica(datos, salidas: list[LecturaNivel], adv: list[str]):
     try:
         r_acc = np.log(datos.semanal).diff().dropna()
         r_ref = np.log(datos.sector).diff().dropna()
+        sigma = float(r_acc.iloc[-52:].std(ddof=1)) if len(r_acc) >= 52 else float("nan")       # σ semanal de 52 semanas, como nb08
+        vol52 = sigma * math.sqrt(cm.SIM_HORIZONTE_SEMANAS)                                      # 1 volatilidad de un año
         sim = cm.simular_salidas(r_acc, r_ref, datos.precio, [ln.precio for ln in salidas], reps=cm.SIM_REPS_RF11)
         if sim["prob"].isna().all():
             adv.append("historia semanal insuficiente para la simulación")
             return
         for ln, (_, f) in zip(salidas, sim.iterrows()):
+            fuera = None
+            k = math.log(ln.precio / datos.precio) / vol52 if math.isfinite(vol52) and vol52 > 0 else float("nan")
+            if math.isfinite(k) and not (K_PROBADO_SAL[0] <= k <= K_PROBADO_SAL[1]):
+                fuera = "lejos" if k > K_PROBADO_SAL[1] else "cerca"
+                adv.append(_aviso_salida(ln.nombre, k, vol52))
             ln.probabilistica = Probabilistica(prob=_f(f["prob"]), ic_lo=_f(f["ic_lo"]), ic_hi=_f(f["ic_hi"]),
-                                               semanas_mediana=_f(f["semanas_mediana"]))
+                                               semanas_mediana=_f(f["semanas_mediana"]), fuera_rango=fuera)
     except Exception:
         adv.append("No se pudo calcular la lectura probabilística")
 

@@ -60,6 +60,7 @@ def calcular(ticker: str):
     ss.pop("fallo", None)
     ss.pop("err_niveles", None)
     ss.pop("ok_niveles", None)
+    ss.pop("msg_registro", None)
     c = cliente()
     alias = (ss.get("alias") or "").strip()
     try:
@@ -152,7 +153,7 @@ if res:
     with izq:
         notas_fundamental(res)
     with der:
-        recuadro_desempeno(res["modelo"])
+        recuadro_desempeno(res["modelo"], res["ticker"])
     edicion_niveles(res, cliente)
     registro_decisiones(res, cliente)
 elif not ss.get("fallo"):
