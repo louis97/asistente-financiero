@@ -110,7 +110,7 @@ COMO_LEER_TECNICA = ("**Cómo leer la columna técnica:** para «{nombre}» el m
                      "El rango {rango} es el IC95 de la frecuencia con que se tocó el nivel desde 2019 en las 21 empresas con esta misma probabilidad.{escalera}")
 # Plantillas con el bloque `escalera` de /modelo; se omiten si falta o el modelo no es un árbol de 4 hojas
 ESCALERA_ARBOL = (" El modelo cambia de golpe en {cortes} volatilidades y da lo mismo hasta {kmax}; la frecuencia real baja gradual "
-                  "({tasas}): cerca de un corte, la cifra es un orden de magnitud.")
+                  "({tasas}): cerca de un corte, tómala como aproximada.")
 TOOLTIP_AUC_ESCALERA = (" Junta cuatro distancias: casi todo el {auc} sale de saber que lo lejano se toca menos; dentro de una "
                         "distancia el árbol da {arbol} y la línea base {base}.")
 COMO_LEER_SIMULACION = ("**Cómo leer la columna de simulación:** si el futuro repitiera segmentos del pasado de {ticker}, en {p} de los años armados "
