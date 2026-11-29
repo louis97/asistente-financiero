@@ -32,7 +32,7 @@ Los commits no llevan atribución; el uso de IA se declara aquí.
 | Simulación de salidas (nb08) | Código de la simulación por remuestreo de bloques y de su evaluación. | Los controles (look-ahead, determinismo, tiempo de llamada) quedan en `nb08.json`. |
 | Producto (punto 11): API, dashboard, despliegue | Código de `app/` (FastAPI, Streamlit), textos del dashboard, `render.yaml`, tarea diaria de GitHub Actions y la guía de despliegue (`docs/entrega_2/11_producto.md`). | El autor creó las cuentas (Supabase, Render, Streamlit, GitHub), cargó los secretos en los paneles y comprobó el producto en línea. Ningún secreto está en el repositorio. |
 | Bitácora (punto 12) | Estructura de las hojas de sesión y del documento. | Las respuestas del stakeholder son las que dio; la IA no inventa acuerdos ni cifras de las sesiones. El autor es a la vez usuario y diseñador, y así se declara. |
-| Documentación de la entrega 2 (README, este archivo, `run_all.sh`, `docs/entrega_2/08_preparacion.md`, `09_validacion.md`, `10_modelos.md` y `13_conclusiones.md`) | Redacción a partir del estado real del repositorio y de los JSON de resultados. En `10_modelos.md` y `13_conclusiones.md` la IA redactó el texto; las cifras se comprobaron con un script contra `nb07.json`, `nb08.json` y la bitácora. | El autor revisa cada cifra contra su fuente. Reporte, diapositivas y video de la entrega 2: se declaran aquí cuando existan (pendiente, se agrega al final). |
+| Documentación de la entrega 2 (README, este archivo, `run_all.sh`, `docs/entrega_2/08_preparacion.md`, `09_validacion.md`, `10_modelos.md` y `13_conclusiones.md`) | Redacción a partir del estado real del repositorio y de los JSON de resultados. En `10_modelos.md` y `13_conclusiones.md` la IA redactó el texto; las cifras se comprobaron con un script contra `nb07.json`, `nb08.json` y la bitácora. | El autor revisa cada cifra contra su fuente. Reporte, diapositivas y video de la entrega 2: la IA redactó el reporte por secciones a partir de los JSON y notebooks, y los borradores de las diapositivas (ver la fila del tipo Slides) y del guion; el autor revisó cada cifra contra su fuente, editó las diapositivas y grabó el video. |
 
 ## Prompts más relevantes
 
@@ -47,12 +47,12 @@ Prompts de la entrega 2: no se transcriben. Las instrucciones fueron de tres tip
 
 ## Flujo de trabajo
 
-Brainstorming iterativo (una pregunta a la vez) → spec → plan por fase → implementación por tareas con revisión por tarea (hasta 5 rondas de corrección con re-revisión) → cierre de fase con **revisión paralela de 4 revisores** (todos en Claude Opus 4.8 / 4.7). Antes de declarar cualquier cosa terminada, se ejecutan los notebooks y se muestra la evidencia. El modelo del orquestador principal es superior al de los subagentes (regla de operación del proyecto).
+Brainstorming iterativo (una pregunta a la vez) → spec → plan por fase → implementación por tareas con revisión por tarea (hasta 5 rondas de corrección con re-revisión) → cierre de fase con **revisión paralela de 4 revisores** (entrega 1: Claude Opus 4.8 / 4.7; entrega 2: modelos Claude Opus y Sonnet, sin registro por ventana). Antes de declarar cualquier cosa terminada, se ejecutan los notebooks y se muestra la evidencia. El modelo del orquestador principal es superior al de los subagentes (regla de operación del proyecto).
 
 ## Verificación
 
 - Las cifras del reporte, de las diapositivas y del README coinciden con `docs/entrega_1/07_conclusiones.md` y con los JSON de `data/resultados/`.
 - Entrega 1: los notebooks se ejecutan sin errores en el orden 01 → 02 → 03 → 04 (`bash run_all.sh`).
-- Entrega 2: el orden 05 → 06 → 07 → 08 y `scripts/diagramas.py` se ejecuta con `RUN_E2=1 bash run_all.sh` (nb07 tarda unos 19 minutos y reescribe `app/modelo/modelo.joblib`). Los 8 notebooks están guardados con todas sus celdas ejecutadas y sin salidas de error; la corrida completa de `run_all.sh` con `RUN_E2=1` en un clon limpio está pendiente de comprobar.
+- Entrega 2: el orden 05 → 06 → 07 → 08 y `scripts/diagramas.py` se ejecuta con `RUN_E2=1 bash run_all.sh` (nb07 tarda unos 32 minutos y reescribe `app/modelo/modelo.joblib`). Los 8 notebooks están guardados con todas sus celdas ejecutadas y sin salidas de error; la corrida completa de `run_all.sh` con `RUN_E2=1` en un clon limpio está pendiente de comprobar.
 - El producto en línea se comprobó con las pruebas de la sección 7 de [`docs/entrega_2/11_producto.md`](docs/entrega_2/11_producto.md).
 - Las técnicas no cubiertas en clase se declaran en [`docs/entrega_1/03_etica_legal.md`](docs/entrega_1/03_etica_legal.md) §3.3 (fuente única).

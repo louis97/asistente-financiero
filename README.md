@@ -9,9 +9,10 @@ Repositorio: <https://github.com/louis97/asistente-financiero> (rama `entrega-2`
 | Pieza | URL |
 |---|---|
 | API (estado) | <https://asistente-api-srpx.onrender.com/estado> |
+| API (documentación de las rutas) | <https://asistente-api-srpx.onrender.com/docs> |
 | Dashboard | <https://asistente-financiero-fylhdvqxwbhste9wkbbvgt.streamlit.app/> |
 
-Ambos corren en planes gratuitos: tras 15 minutos sin uso la API se duerme y la primera llamada tarda cerca de 1 minuto. Los datos se refrescan solos cada día hábil con GitHub Actions. El acceso a las funciones con registro de decisiones usa un código personal (los alias y las huellas no están en el repositorio).
+Ambos corren en planes gratuitos: tras 15 minutos sin uso la API se duerme y la primera llamada tarda cerca de 1 minuto. Los datos se refrescan solos cada día hábil con GitHub Actions. El acceso a las funciones con registro de decisiones usa un código personal (los alias y las huellas no están en el repositorio). Las credenciales de prueba para los docentes se entregan en los comentarios de la entrega.
 
 ## 1. Integrantes
 
@@ -113,7 +114,7 @@ bash run_all.sh              # solo entrega 1 (01 a 04): rápido, sin red
 RUN_E2=1 bash run_all.sh     # además 05 a 08 y scripts/diagramas.py
 ```
 
-> **Aviso:** con `RUN_E2=1`, nb07 **reescribe `app/modelo/modelo.joblib` y `app/modelo/metadata.json`**, que son el modelo que sirve la API desplegada. Tarda unos 19 minutos (19,1 en la última corrida; `tiempo_ejecucion_min` de `nb07.json`). Antes de correrlo, revise que la rama de trabajo no se va a desplegar con un modelo distinto sin querer.
+> **Aviso:** con `RUN_E2=1`, nb07 **reescribe `app/modelo/modelo.joblib` y `app/modelo/metadata.json`**, que son el modelo que sirve la API desplegada. Tarda unos 32 minutos (32,2 en la última corrida; `tiempo_ejecucion_min` de `nb07.json`). Antes de correrlo, revise que la rama de trabajo no se va a desplegar con un modelo distinto sin querer.
 
 Para volver a descargar los datos de la entrega 1 (solo si se quiere refrescar la instantánea):
 
@@ -144,3 +145,5 @@ Definidas en [`pyproject.toml`](pyproject.toml) y fijadas en [`uv.lock`](uv.lock
 ## 8. Técnicas no cubiertas en clase
 
 El enunciado exige informar las técnicas o herramientas no cubiertas durante la clase. La lista detallada, con la justificación de cada una, vive solo en [`docs/entrega_1/03_etica_legal.md`](docs/entrega_1/03_etica_legal.md) §3.3 (fuente única).
+
+En resumen (14): bootstrap por bloques de fechas, nulo calibrado por simulación, ΔAUC con regresión logística, errores agrupados por empresa, Brier y calibración, análisis de potencia, utilidad por acción de 12 meses, simulación por bloques, Bonferroni, Holm, VIF (inflación de la varianza), prueba F anidada, Mann-Whitney y *clustermap*.
