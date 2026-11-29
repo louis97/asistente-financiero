@@ -56,26 +56,26 @@ Estado: por realizar; se hará con el dashboard publicado (`docs/entrega_2/12_se
 El profesor autorizó el trabajo individual el 2026-10-14 (README).
 
 ## Referencia previa de la línea base (entrevista de diagnóstico)
-KPI 2 (cambios de pantalla): rango previo 2–15 (colega: 10–15; autor: 2 o más); en la sesión 2 ambos respondieron 3–5 (B2). KPI 1: 2–3 horas por ciclo, unidad por activo pendiente (B1). KPI 4: 0 % (en la sesión 2 el participante 1 declaró lo contrario; ver la nota bajo la tabla).
+KPI 2 (páginas o ventanas por acción): rango previo 2–15 (colega: 10–15; autor: 2 o más); en la sesión 2 ambos respondieron 3–5 (B2). KPI 1: 2–3 horas por ciclo, unidad por activo pendiente (B1). KPI 4: 0 % (en la sesión 2 el participante 1 declaró lo contrario; ver la nota bajo la tabla).
 
 ## Mediciones de los KPI
 | KPI | Línea base (sesión 2, 2 participantes) | Medición con el dashboard (sesión 3) | Meta | Lectura (asociación, no causa) |
 |---|---|---|---|---|
 | 1. Tiempo por activo (mediana de 2 a 3 acciones por participante) | Participante 1: 150 min por acción (2–3 h para 1 acción). Participante 2: 48 min por acción (más de 3 h, tomado como 4 h, para 4–6 acciones, tomado como 5). No se solapan: se reportan ambos. | | menos de 5 min | |
-| 2. Cambios de pantalla (máximo) | 3–5 páginas o ventanas por acción (los dos coinciden, B2) | | 1 | |
+| 2. Páginas o ventanas por activo (máximo) | 3–5 páginas o ventanas por acción (los dos coinciden, B2) | | 1 | |
 | 3. Latencia (días; `data/produccion/latencia.csv`) | 3–7 días (los dos coinciden, B3) | | 1 día o menos | |
 | 4. Decisiones documentadas (registradas / órdenes puestas) | Participante 1: 10 de 10 (100 %), en hoja de cálculo. Participante 2: 0 de 10 (0 %), en ningún lado. No se solapan: se reportan ambos. | | 100 % | |
 | 5. Puntaje medio de los ítems 6.1 a 6.7 (línea base: sobre la pantalla de ejemplo; medición: tras usar el dashboard) y proporción que lo usaría | Rango conjunto por ítem (participante 1 / participante 2): 6.1 3–5, 6.2 4–5, 6.3 3–5, 6.4 3–5, 6.5 3, 6.6 3–4, 6.7 4–5. Puntaje medio: 3,43 (participante 1) y 4,43 (participante 2). | | 4 o más en cada ítem | |
 
 Notas de la línea base (sesión 2):
 - KPI 2: el rango previo de la entrevista (2–15) queda reemplazado por el de la sesión 2 (3–5), que viene de la pregunta B2 y de los dos participantes.
-- KPI 4: la línea base de la entrega 1 (0 %) venía de "no hay un lugar donde anotar"; la pregunta B4a muestra que el participante 1 sí anota todo (en una hoja de cálculo) y el participante 2 nada. B4a pregunta por el motivo, mientras el KPI 4 pide fecha, nivel, lectura y nota; con esa diferencia, la meta de 100 % se mantiene y se mide con el registro del dashboard.
-- KPI 5: la meta (4 o más en cada ítem) no se cumple en la línea base en los ítems 6.1, 6.3, 6.4 y 6.5 del participante 1 y en 6.5 y 6.6 del participante 2; es lo esperado antes de usar el dashboard y la sesión 3 repite los mismos ítems.
-- KPI 1: la línea base por acción (48 y 150 min) es de la sesión 2 y reemplaza el supuesto de la entrega 1 de que un ciclo cubre una acción (2 a 3 horas); la meta (menos de 5 minutos) no cambia.
+- KPI 4: la línea base de la entrega 1 (0 %) venía de "no hay un lugar donde anotar"; la pregunta B4a muestra que el participante 1 sí anota todo (en una hoja de cálculo) y el participante 2 nada. B4a pregunta por el motivo y el KPI 4 pide fecha, nivel, lectura y nota; desde el 2026-11-28 la nota es obligatoria al guardar (ver «Auditoría estadística»), así que ambos piden lo mismo, la meta de 100 % se mantiene y se mide con el registro del dashboard.
+- KPI 5: la meta (4 o más en cada ítem) no se cumple en la línea base en los ítems 6.1, 6.3, 6.4 y 6.5 del participante 1 y en 6.5 y 6.6 del participante 2; es lo esperado antes de usar el dashboard y la sesión 3 repite los mismos ítems; los ítems 6.2 y 6.5 de la hoja de la sesión 3 se restauraron (2026-11-28) con la redacción de la sesión 2, para que las dos mediciones sean comparables.
+- KPI 1: la línea base por acción (48 y 150 min) es de la sesión 2 y reemplaza el supuesto de la entrega 1 de que un ciclo cubre una acción (2 a 3 horas); la meta (menos de 5 minutos) no cambia. Los 48 min son un piso, no un rango: «más de 3 h» no tiene tope y con 3 a 5 h y 4 a 6 acciones salen de 30 a 75 min por acción. Las cifras de la línea base son respuestas por rangos de dos personas: señales, no estadísticas.
 
 Nota: la parte del KPI 5 "proporción que lo usaría" no tiene línea base (solo se pregunta en la sesión 3). Definición fijada antes de la sesión 3: lo usaría quien marque B8 a) o b), o B9 de 4 o 5.
 
-Nota (KPI 3): se mide con `data/produccion/latencia.csv` (fecha de recálculo de la tarea diaria menos fecha del reporte). Hoy tiene 0 filas; no hay medición hasta que salga un reporte nuevo.
+Nota (KPI 3): se mide con `data/produccion/latencia.csv` (fecha de recálculo de la tarea diaria menos fecha del reporte). Hoy tiene 0 filas; no hay medición hasta que salga un reporte nuevo. L sale automática de la tarea diaria, mientras la línea base es un tiempo declarado: se lee como referencia, no como mejora medida.
 
 Limitaciones: dos personas, una es el autor, los rangos son declarados, no medidos.
 
@@ -88,7 +88,7 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
 ## Notas de proceso y desviaciones conocidas de la sesión 3 (2026-11-27)
 - **Supresión de datos:** el aviso promete borrar respuestas, decisiones y niveles si el participante lo pide, pero la API no tiene ruta de borrado (solo `/decisiones` GET y POST, `/niveles` GET y PUT). El borrado es **manual en Supabase**, a cargo del autor.
 - **Alias y código:** la herramienta pide un alias y un código (entregado por canal privado); el aviso hablaba solo de un apodo. El 2026-11-27 se cambió el aviso (`aviso_autorizacion.md`, líneas 6-7): ahora dice alias y código de acceso, y que la supresión de lo guardado en Supabase se hace a mano. La hoja de la sesión 3 ya lo decía. Si algún participante ya autorizó con el texto anterior, el usuario decide si se le reenvía el aviso.
-- **Motivo de la decisión opcional:** la nota del registro no es obligatoria; una decisión sin nota cuenta como registrada en el KPI 4.
+- **Nota del registro:** era opcional en la primera versión; desde el 2026-11-28 es obligatoria (ver «Auditoría estadística»).
 - **Mockup frente a la app:** el mockup decía "modelo SVM" y horizonte "3 años (editable)"; la app usa un árbol y 52 semanas fijas, y no muestra la fecha del último reporte. La app es la fuente de verdad.
 - **Referencia simple en salidas:** la columna de simulación muestra solo la precisión del cálculo; la línea base y el rango observado desde 2019 son de las entradas. Lo que puede fallar la simulación lo dice su prueba (línea «Cómo leer» y plegable).
 
@@ -101,3 +101,18 @@ Limitaciones: dos personas, una es el autor, los rangos son declarados, no medid
 ## Regla de H0 del modelo frente a la línea base (2026-11-28)
 - **Decisión:** en esa comparación H1 es de superioridad (ΔAUC > 0) y se rechaza H0 solo si el límite inferior del IC95 supera 0; quedó aclarado en `04_enfoque_analitico.md` (líneas 15 y 167) sin cambiar la regla de las demás pruebas. El notebook 07 ya la usaba antes de medir la prueba (commit 8b1bd0d, 2026-11-16).
 - **Efecto:** con la regla bilateral el resultado sería "se rechaza H0: peor que la línea base"; la decisión de negocio no cambia (no accionable). P4 conserva el IC bilateral y da lo mismo con las dos reglas (los 7 IC cruzan 0).
+
+## Auditoría estadística (2026-11-28)
+- **Decisión:** una auditoría de seis frentes (KPI, hipótesis, lectura fundamental, técnica, simulación y riesgo) revisó cada frase y cifra de la pantalla, los notebooks y los documentos; cada hallazgo pasó por un validador. Se corrigió lo confirmado o matizado. Descartado: «busca reducir» de los KPI, que ya era una meta y no un logro.
+- **Causa:** frases que decían más que su celda (P3 como «no gana al XLP»; la utilidad de las baratas como «crece 36 % menos» cuando bajó cerca de 14 %; «rachas» sin prueba; el ΔR² como «lo que el mercado solo no explica»; «1.848 fechas» que eran casos), y comparaciones que no eran equivalentes (rangos de la calibración frente a lo que el modelo dijo, «quintil» de la API frente al de nb04).
+- **Efecto:**
+  - **Pantalla y API:** nota del registro **obligatoria** (la API responde 422 sin ella; así el KPI 4 mide lo mismo que pregunta B4a); aviso de **salida fuera de lo probado** (k fuera de 0,5 a 1,5), como el de las entradas; calibración con el **`p_media`** de cada hoja del árbol, derivado en la API y contrastado con `nb07.json` (tolerancia 1e-9) sin reejecutar nb07, por lo que `metadata.json` aún no lo trae; textos de P2, P3, riesgo, caída máxima (dividendos reinvertidos, recuperación contada desde el fondo) y ΔR² corregidos. Las cifras fijas de los tooltips (AUC 0,75 / 0,50 / 0,57 y cortes de la escalera del árbol) vienen de `nb07.json` y se revisan si se reentrena.
+  - **Notebooks:** nb08 con la diferencia dijo − pasó por empresa (la simulación sobreestimó en 17, 17 y 15 de 21 empresas según la distancia, no en WMT, donde dijo 71, 40 y 19 % y pasó 85, 52 y 31 %); lecturas de nb03 §4.6 y nb04 §3.6 alineadas con su salida.
+  - **2000 réplicas** en la API (antes 500), igual que la evaluación de nb08: cuesta cerca de 0,5 ms más por petición y el rango de la «precisión del cálculo» se estrecha; las cifras de simulación del dashboard cambiaron un poco.
+  - **Documentos:** README y `07_conclusiones.md` (C1 a C3 y tabla 7.2): P3 es «no se encontró evidencia de que el quintil barato rinda más que el caro, medido sobre el XLP»; P2 dice «cada grupo frente a su punto de partida»; P1 dice «no se pudo mostrar». KPI 2 se define y se mide en páginas o ventanas. Glosario: percentil con el valor de `t` incluido, quintil por fecha y caída máxima con dividendos reinvertidos.
+- **Pendiente declarado:** la prueba no lineal de los indicadores técnicos que la entrega 1 anunció para la entrega 2 no se hizo; queda para una tarea aparte.
+
+## Entrega 1 congelada: inconsistencias conocidas (2026-11-28)
+- **Decisión:** `entregables/entrega_1/` (reporte, PDF y presentación) y `scripts/mockup.py` se entregaron el 18 de octubre y no se editan. La versión corregida de sus conclusiones vive en `docs/entrega_1/07_conclusiones.md`.
+- **Lo que queda distinto en lo congelado:** `reporte.md:63` y `:116` y la diapositiva 7 dicen que el quintil barato «no gana al XLP» o «le gana al sector» (P3 prueba barato − caro, medido sobre el XLP, y su decisión es «no se rechaza H0»); `reporte.md:116` dice que las caídas fuertes «no son más frecuentes» (P1: no se rechaza H0, no se pudo mostrar). El `mockup.py` conserva los rótulos anteriores del panel de riesgo y de la lectura técnica.
+- **Causa:** son frases de resumen más fuertes que su prueba; la cifra y la decisión de cada prueba son las mismas en ambos lugares.

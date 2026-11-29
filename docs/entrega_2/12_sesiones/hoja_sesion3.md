@@ -5,8 +5,8 @@ Antes de empezar, lea el aviso de privacidad y marque su autorización. Use la h
 **Cómo se usa (el autor lo explica antes de empezar el reloj):** en la barra lateral, 1) elija el ticker en la lista y pulse **Calcular**; 2) para anotar decisiones, escriba su **alias y el código** que le envió el autor por un canal privado, y pulse **Calcular** otra vez (sin ese segundo paso no aparece el formulario *Registro de decisión*, al final de la página). La primera vez, los seis niveles que ve son **de ejemplo** (−20 %, −12 %, −4 %, +8 %, +16 %, +28 % frente al precio), no suyos; si quiere los suyos, edítelos en *Editar niveles* (en precio o en múltiplo P/E) y guárdelos.
 
 ## A. Uso con reloj (el autor o usted anotan con el reloj del teléfono)
-Para cada acción (1 a 3):
-| Acción | Hora en que elige o escribe el símbolo y pulsa Calcular (el reloj arranca al abrir la página, no con la espera inicial) | Hora en que ve los 6 niveles (de ejemplo o editados por usted), las 3 miradas y las cifras de riesgo | Minutos | Páginas o ventanas que abrió | ¿Lo logró? (sí / con ayuda / no) |
+Anote una fila por cada empresa que analice (2 o 3):
+| Empresa (ticker) | Hora de inicio (pulsa Calcular) | Hora de fin (ve los 6 niveles, las 3 lecturas y el riesgo) | Minutos | Páginas o ventanas que abrió | ¿Lo logró? (sí / con ayuda / no) |
 |---|---|---|---|---|---|
 | 1 | | | | | |
 | 2 | | | | | |
@@ -19,10 +19,10 @@ Para cada acción (1 a 3):
 | # | Afirmación | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | 6.1 | Entiendo qué significa cada uno de los seis niveles, en precio y en múltiplo (el precio dividido por la utilidad por acción). | | | | | |
-| 6.2 | Entiendo la diferencia entre las tres miradas (*Fundamental*: valoración frente a la historia; *Técnica*: probabilidad de entrada; *Probabilística/Simulación*: probabilidad de salida). | | | | | |
+| 6.2 | Entiendo la diferencia entre las tres miradas (valoración frente a la historia, probabilidad de entrada y probabilidad de salida). | | | | | |
 | 6.3 | La pantalla me deja ver rápido qué nivel merece atención. | | | | | |
 | 6.4 | Confiaría en la probabilidad de entrada para decidir el momento de una compra. | | | | | |
-| 6.5 | Confío más en la probabilidad porque veo, en la tabla de **entradas**, su línea base y el rango de la calibración histórica (la frecuencia con que pasó en casos parecidos). En las salidas solo se muestra el error de simulación, no esa referencia. | | | | | |
+| 6.5 | Confío más en la probabilidad porque veo su rango y su referencia simple (la frecuencia con que pasó en casos parecidos). | | | | | |
 | 6.6 | Con lo que muestra la pantalla me siento en condiciones de contradecir a la herramienta. | | | | | |
 | 6.7 | El aviso de que no es asesoría de inversión es claro y visible. | | | | | |
 
@@ -32,7 +32,7 @@ Para cada acción (1 a 3):
 **B9. De 1 a 5, ¿qué tan probable es que la use?** 1 2 3 4 5
 
 ## C. Resultados y próximos pasos
-**C1. La probabilidad de entrada (tabla de entradas) viene con una referencia simple (línea base) y un rango de calibración. ¿Qué le pareció? (una)** a) me ayuda a decidir · b) informa, pero no cambia lo que haría · c) la ignoro · d) me confunde
+**C1. La probabilidad de entrada (tabla de entradas) viene con una referencia simple (línea base) y un rango observado desde 2019. ¿Qué le pareció? (una)** a) me ayuda a decidir · b) informa, pero no cambia lo que haría · c) la ignoro · d) me confunde
 **C2. Las salidas muestran la probabilidad de llegar al nivel en un año. ¿Le sirve ese plazo? (una)** a) sí · b) más corto · c) más largo · d) que lo elija yo
 **C3. Si pudiera pedir una sola mejora, ¿cuál? (una)** a) más empresas e industrias · b) alertas · c) editar niveles en % · d) más cifras · e) mejor explicación en pantalla · f) otra: ________
 **C4. ¿Qué lo haría dejar de usarla? (hasta 2)** a) datos desactualizados · b) lentitud al abrir · c) no entender una cifra · d) no confiar en la probabilidad · e) nada

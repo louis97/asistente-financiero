@@ -22,7 +22,7 @@ Cifras de `data/resultados/` y de la [bitácora](12_bitacora.md). La herramienta
 **No hay medición con usuarios.** Solo hay una línea base de la sesión 2 (dos participantes, uno es el autor), con las metas:
 
 - Minutos por acción: 150 y 48; meta menos de 5.
-- Cambios de pantalla: 3 a 5; meta 1.
+- Páginas o ventanas por acción: 3 a 5; meta 1.
 - Confianza media (1 a 5): 3,43 y 4,43; meta 4 o más.
 - Los demás KPI y su detalle: bitácora, "Mediciones de los KPI".
 

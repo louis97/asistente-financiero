@@ -34,7 +34,7 @@ El orden es alfabético (los números y letras griegas se ordenan por su nombre:
 
 **BVPS (*book value per share*, valor en libros por acción)** · `patrimonio ÷ acciones`. Es el patrimonio contable que corresponde a cada acción. Ejemplo: KO 2026-04-03 tiene `bvps = 7,80` USD por acción (`ratios_ttm`).
 
-**caída máxima (drawdown)** · La peor pérdida acumulada desde un máximo histórico de la serie hasta el siguiente mínimo. Se expresa como fracción. Ejemplo: en nb03 §1 cada ticker tiene su `drawdown` máximo observado. Un drawdown de −0,30 significa que el precio llegó a estar un 30 % por debajo de su máximo anterior.
+**caída máxima (drawdown)** · La peor pérdida acumulada desde un máximo histórico de la serie hasta el siguiente mínimo. Se expresa como fracción. Ejemplo: en nb03 §1 cada ticker tiene su `drawdown` máximo observado. Un drawdown de −0,30 significa que el precio llegó a estar un 30 % por debajo de su máximo anterior. Se mide sobre el cierre semanal ajustado por dividendos, es decir, con los dividendos contados como reinvertidos.
 
 **calibración (diagrama de calibración)** · Compara la probabilidad que promete un modelo con la frecuencia con la que el evento ocurrió, por tramos de probabilidad. Un modelo calibrado que dice 60 % acierta cerca de 6 de cada 10 veces: los puntos quedan sobre la diagonal. Se usa en la entrega 2 (punto 4 §4.4). Si un tramo de probabilidad tiene pocos casos, su rango probable es ancho.
 
@@ -166,7 +166,7 @@ El orden es alfabético (los números y letras griegas se ordenan por su nombre:
 
 **percentil 5 (del retorno)** · Valor del percentil 5 de la distribución de retornos. Si el p5 del retorno semanal de KO es −4 %, significa que una de cada 20 semanas KO cae al menos 4 %.
 
-**percentil expansivo** · Percentil de un valor dentro de su propia historia hasta `t`: usa todas las observaciones de la misma empresa anteriores a `t`. Se calcula con ventana expansiva (`shift(1)` previo) para evitar look-ahead. nb04 §1.
+**percentil expansivo** · Percentil de un valor dentro de su propia historia hasta `t`: usa todas las observaciones de la misma empresa hasta `t` inclusive (el valor de `t` cuenta como uno más), sin mirar al futuro. Se calcula con ventana expansiva para evitar look-ahead. nb04 §1.
 
 **posición larga** · Comprar un activo con la expectativa de que suba. En el proyecto el inversor solo opera en largo: compra la acción y la vende más adelante. Se contrapone a la posición corta (vender prestada una acción esperando que baje).
 
@@ -176,13 +176,13 @@ El orden es alfabético (los números y letras griegas se ordenan por su nombre:
 
 **Q4 derivado** · El cuarto trimestre no se reporta como 10-Q; se obtiene restando al 10-K anual los tres trimestres anteriores del mismo año fiscal. El `filed` queda en la fecha del 10-K (nb01 §4.1; `origen = q4_derivado` en `tabla_trimestral`).
 
-**quintil** · Grupo que resulta de partir una variable en cinco partes iguales por sus percentiles 20, 40, 60, 80. En el proyecto se usa "quintil barato" (percentil ≤ 20 %) y "quintil caro" (percentil > 80 %). nb04 §2.3.
+**quintil** · Grupo que resulta de partir una variable en cinco partes iguales por sus percentiles 20, 40, 60, 80. En el proyecto, "quintil barato" y "quintil caro" son las k = round(0,2·n) empresas de menor y de mayor percentil propio en cada fecha (ver **quintil por fecha**), no un corte fijo del percentil. nb04 §2.3.
 
 **quintil por fecha** · Clasificación en quintiles que se recalcula en cada fecha trimestral. Reglas de nb04 §2.3: (i) una fecha entra a los quintiles solo si tiene al menos 15 empresas con `pct_norm` publicado; (ii) con n empresas vigentes, `k = round(0,2·n)` empresas de menor `pct_norm` forman el quintil barato y las k de mayor `pct_norm` el caro (quintiles balanceados); los empates se rompen por orden de llegada. Evita el look-ahead porque usa solo la distribución disponible hasta esa fecha.
 
-**R²** · Fracción de la variación de la variable respuesta que explica una regresión. Va de 0 a 1. nb04 §6.3 (P5).
+**R²** · Fracción de la variación de la variable respuesta que se asocia con las variables de una regresión. Va de 0 a 1. nb04 §6.3 (P5).
 
-**rango probable** · Nombre en el dashboard del IC95 (ver **intervalo de confianza**): con 95 % de confianza, el valor real (por ejemplo, la frecuencia real de un tramo) está dentro de ese rango. Ejemplo: en C2, el crecimiento de la utilidad promedio de 3 años del grupo barato es entre 19 % y 50 % menor que el del caro.
+**rango probable** · Nombre en el dashboard del IC95 (ver **intervalo de confianza**): con 95 % de confianza, el valor real (por ejemplo, la frecuencia real de un tramo) está dentro de ese rango. Ejemplo: en C2, la utilidad promedio de 3 años del grupo barato quedó entre 19 % y 50 % por debajo de la del caro, cada grupo frente a su punto de partida.
 
 **ratio** · Razón entre dos magnitudes contables (p. ej. `ROE = utilidad ÷ patrimonio`). A diferencia del **múltiplo**, no mezcla precio con contabilidad: compara partes del negocio entre sí. Ejemplo: KO con `roe_ttm = 0,41` (41 %).
 
