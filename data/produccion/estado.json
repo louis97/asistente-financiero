@@ -1,6 +1,6 @@
 {
-  "ultimo_dato": "2026-12-04",
-  "ultimo_recalculo": "2026-12-05T03:45:09Z",
+  "ultimo_dato": "2026-12-08",
+  "ultimo_recalculo": "2026-12-09T06:58:57Z",
   "fuentes_ok": {
     "yfinance": true,
     "edgar": true
